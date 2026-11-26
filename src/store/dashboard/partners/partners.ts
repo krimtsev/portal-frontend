@@ -3,6 +3,7 @@ import { usePagination } from "@/composables/store/use-pagination"
 
 export interface PartnerFilters {
     disabled: boolean | null
+    tariff:   string[]
 }
 
 export const usePartnersStore = defineStore("dashboard-partners", () => {
@@ -10,6 +11,7 @@ export const usePartnersStore = defineStore("dashboard-partners", () => {
         search:  "",
         filters: {
             disabled: null,
+            tariff:   [],
         },
         sortBy: "name",
     })

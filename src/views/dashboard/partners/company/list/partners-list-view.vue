@@ -15,14 +15,21 @@ import BEmptyResult from "@c/common/b-empty/b-empty-result.vue"
 import BExport from "@c/common/b-export/b-export.vue"
 import BInputSearch from "@c/common/b-input-search/b-input-search.vue"
 import ListLoadingState from "@c/common/b-loading-state/list-loading-state.vue"
+import BMultiSelect, { type MultiSelectItem } from "@c/common/b-select/b-multi-select.vue"
 import BSelect from "@c/common/b-select/b-select.vue"
 import BTableText from "@c/common/b-table/b-table-text.vue"
 import BToolbar from "@c/common/b-toolbar/b-toolbar.vue"
 import BToolbarItem from "@c/common/b-toolbar/b-toolbar-item.vue"
 import PartnerStateTag from "@v/dashboard/partners/company/list/components/partner-state-tag.vue"
 import { type PartnerListItem } from "@v/dashboard/partners/company/list/definitions/partners"
-import { exportXLS, partnerStateOptions } from "@v/dashboard/partners/company/list/utils/partners"
+import {
+    exportXLS,
+    getPartnerTariffName,
+    partnerStateOptions,
+    partnerTariffOptions,
+} from "@v/dashboard/partners/company/list/utils/partners"
 import { disabledToStatus, statusToDisabled } from "@/lib/status"
+import { FilterType } from "@/definitions/filter"
 import { Status } from "@/definitions/status"
 
 
@@ -149,6 +156,26 @@ const partnerState = computed({
         partnersStore.filter.filters.disabled = statusToDisabled(newValue)
     },
 })
+
+const tariffOptions = computed<MultiSelectItem[]>(() => {
+    return [
+        {
+            id:    "basic",
+            items: [{
+                id:    FilterType.WITHOUT_DATA,
+                title: "Без тарифа",
+            }],
+        },
+        {
+            id:    "tariff",
+            title: "Тариф",
+            items: partnerTariffOptions.map(item => ({
+                id:    item.id,
+                title: item.name,
+            })),
+        },
+    ]
+})
 </script>
 
 <template>
@@ -168,6 +195,21 @@ const partnerState = computed({
                     placeholder="Выберите статус"
                     class="filter-state"
                     @change="onChangeFilter"
+                />
+            </b-toolbar-item>
+
+            <b-toolbar-item header="Тариф">
+                <b-multi-select
+                    v-model="partnersStore.filter.filters.tariff"
+                    :options="tariffOptions"
+                    :disabled="partnersStore.isLoading"
+                    option-label="title"
+                    option-value="id"
+                    filter
+                    show-clear
+                    placeholder="Выберите тариф"
+                    class="filter-tariff"
+                    @submit="onChangeFilter"
                 />
             </b-toolbar-item>
 
@@ -301,6 +343,16 @@ const partnerState = computed({
                 </prime-column>
 
                 <prime-column
+                    header="Тариф"
+                    field="tariff"
+                    class="table-tariff"
+                >
+                    <template #body="{ data }">
+                        <b-table-text :text="getPartnerTariffName(data?.tariff)" />
+                    </template>
+                </prime-column>
+
+                <prime-column
                     header="Дата подписания"
                     field="start_at"
                     class="table-start-at"
@@ -329,7 +381,8 @@ const partnerState = computed({
     }
 
     .filter {
-        &-state {
+        &-state,
+        &-tariff {
             @include col-width(250px);
         }
     }

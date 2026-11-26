@@ -1,6 +1,7 @@
 import * as z from "zod"
 import { toTypedSchema } from "@vee-validate/zod"
 import { isIsoDate, reg } from "@/lib/validator"
+import { PartnerTariff } from "@v/dashboard/partners/company/list/definitions/partners"
 
 const telnumZodSchema = z.object({
     id: z.number()
@@ -56,6 +57,10 @@ export const PartnerSchema = toTypedSchema(
             .nullable(),
 
         address: z.string()
+            .optional()
+            .nullable(),
+
+        tariff: z.enum(PartnerTariff)
             .optional()
             .nullable(),
 

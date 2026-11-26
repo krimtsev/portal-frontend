@@ -9,6 +9,7 @@ export interface PartnerData {
     yclients_id:     string
     mango_telnum:    string
     address:         string
+    tariff:          string | null
     start_at:        string | null
     opened_at:       string | null
     disabled:        boolean

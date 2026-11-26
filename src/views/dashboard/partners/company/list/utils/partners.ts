@@ -1,7 +1,10 @@
 import ExcelJS from "exceljs"
 import { DateTime } from "luxon"
 import { downloadExternalFile } from "@/lib/files"
-import type { PartnersExportItem } from "@v/dashboard/partners/company/list/definitions/partners"
+import {
+    type PartnersExportItem,
+    PartnerTariff,
+} from "@v/dashboard/partners/company/list/definitions/partners"
 import i18n from "@/plugins/i18n"
 import { Status } from "@/definitions/status"
 
@@ -15,6 +18,28 @@ export const partnerStateOptions: { id: string, name: string }[] = [
         name: i18n.global.t("mc.dashboard.partners.state.disabled"),
     },
 ]
+
+export const partnerTariffOptions: { id: string, name: string }[] = [
+    {
+        id:   PartnerTariff.Standard,
+        name: i18n.global.t("mc.dashboard.partners.tariff.standard"),
+    },
+    {
+        id:   PartnerTariff.Basic,
+        name: i18n.global.t("mc.dashboard.partners.tariff.basic"),
+    },
+    {
+        id:   PartnerTariff.Regions,
+        name: i18n.global.t("mc.dashboard.partners.tariff.regions"),
+    },
+]
+
+export function getPartnerTariffName(type?: string | null): string {
+    if (!type) return ""
+    return i18n.global.te(`mc.dashboard.partners.tariff.${type}`)
+        ? i18n.global.t(`mc.dashboard.partners.tariff.${type}`)
+        : ""
+}
 
 export async function exportXLS(partners: PartnersExportItem[]) {
     const date = DateTime.now().toFormat("dd.MM.yyyy")
@@ -35,6 +60,7 @@ export async function exportXLS(partners: PartnersExportItem[]) {
         { header: "ОГРНИП", key: "ogrnip", width: 20 },
         { header: "Номер договора", key: "contract_number", width: 20 },
         { header: "Адрес организации", key: "address", width: 30 },
+        { header: "Тариф", key: "tariff", width: 20 },
         { header: "Электронная почта", key: "email", width: 20 },
         { header: "Yclients ID", key: "yclients_id", width: 20 },
         { header: "Mango телефон ", key: "mango_telnum", width: 20 },
@@ -52,6 +78,7 @@ export async function exportXLS(partners: PartnersExportItem[]) {
             ogrnip:          partner.ogrnip,
             contract_number: partner.contract_number,
             address:         partner.address,
+            tariff:          getPartnerTariffName(partner.tariff),
             email:           partner.email,
             yclients_id:     partner.yclients_id,
             mango_telnum:    partner.mango_telnum,

@@ -28,10 +28,17 @@ export interface PartnersExportItem {
     ogrnip:          string
     contract_number: string
     address:         string
+    tariff:          string | null
     email:           string
     yclients_id:     string
     mango_telnum:    string
     disabled:        boolean
     opened_at:       string
     start_at:        string
+}
+
+export enum PartnerTariff {
+    Standard = "standard",
+    Basic = "basic",
+    Regions = "regions",
 }

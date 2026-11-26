@@ -22,7 +22,10 @@ import type { PartyData } from "@c/dadata/definitions/dadata"
 import PartnerTelnums from "@v/dashboard/partners/company/edit/components/partner-telnums.vue"
 import type { PartnerData } from "@v/dashboard/partners/company/edit/definitions/partner"
 import { PartnerSchema } from "@v/dashboard/partners/company/edit/schemas/partner.schema"
-import { partnerStateOptions } from "@v/dashboard/partners/company/list/utils/partners"
+import {
+    partnerStateOptions,
+    partnerTariffOptions,
+} from "@v/dashboard/partners/company/list/utils/partners"
 import type { PartnerGroupOptionItem } from "@v/dashboard/partners/groups/list/definitions/partner-groups"
 import { formatJSDateToStringDate, formatStringDateToJSDate } from "@/lib/date-helpers"
 import { Status } from "@/definitions/status"
@@ -45,6 +48,7 @@ function defaultState(): PartnerData {
         yclients_id:     "",
         mango_telnum:    "",
         address:         "",
+        tariff:          "",
         start_at:        null,
         opened_at:       null,
         disabled:        true,
@@ -82,6 +86,7 @@ const [emailModel] = defineLazyField("email")
 const [yclientsIdModel] = defineLazyField("yclients_id")
 const [mangoTelnumModel] = defineLazyField("mango_telnum")
 const [addressModel] = defineLazyField("address")
+const [tariffModel] = defineLazyField("tariff")
 const [startAtModel] = defineLazyField("start_at")
 const [openedAtModel] = defineLazyField("opened_at")
 const [disabledModel] = defineLazyField("disabled")
@@ -123,6 +128,7 @@ onMounted(async () => {
                 yclients_id:     partner.yclients_id,
                 mango_telnum:    partner.mango_telnum,
                 address:         partner.address,
+                tariff:          partner.tariff,
                 start_at:        partner.start_at || null,
                 opened_at:       partner.opened_at || null,
                 disabled:        partner.disabled,
@@ -300,6 +306,19 @@ function onDaDataPartySelect(data: PartyData) {
                     v-model="addressModel"
                     :disabled="isLoading"
                     :error="errors['address']"
+                />
+            </b-form-item>
+
+            <b-form-item label="Тариф">
+                <b-select
+                    v-model="tariffModel"
+                    :disabled="isLoading"
+                    :options="partnerTariffOptions"
+                    :error="errors['tariff']"
+                    option-label="name"
+                    option-value="id"
+                    filter
+                    show-clear
                 />
             </b-form-item>
 
