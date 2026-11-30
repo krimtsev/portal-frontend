@@ -361,7 +361,8 @@
                 "tariff": {
                     "standard": "Стандартный",
                     "basic": "Базовый",
-                    "regions": "Регионы"
+                    "regions": "Регионы",
+                    "prime": "PRIME"
                 },
                 "notify": {
                     "created": "Партнер успешно создан"

@@ -32,6 +32,10 @@ export const partnerTariffOptions: { id: string, name: string }[] = [
         id:   PartnerTariff.Regions,
         name: i18n.global.t("mc.dashboard.partners.tariff.regions"),
     },
+    {
+        id:   PartnerTariff.Prime,
+        name: i18n.global.t("mc.dashboard.partners.tariff.prime"),
+    },
 ]
 
 export function getPartnerTariffName(type?: string | null): string {

@@ -41,4 +41,5 @@ export enum PartnerTariff {
     Standard = "standard",
     Basic = "basic",
     Regions = "regions",
+    Prime = "prime",
 }
