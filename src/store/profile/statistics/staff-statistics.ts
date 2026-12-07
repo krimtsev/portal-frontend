@@ -5,13 +5,13 @@ import {
     getPreviousMonthJSDate,
 } from "@/lib/date-helpers"
 
-export interface PartnerStatisticsFilters {
+export interface StaffStatisticsFilters {
     partner_id: number | null
     date:       string | null
 }
 
-export const usePartnerStatisticsStore = defineStore("dashboard-partner-statistics", () => {
-    return useListQuery<PartnerStatisticsFilters>({
+export const useStaffStatisticsStore = defineStore("profile-staff-statistics", () => {
+    return useListQuery<StaffStatisticsFilters>({
         search:  "",
         filters: {
             partner_id: null,
