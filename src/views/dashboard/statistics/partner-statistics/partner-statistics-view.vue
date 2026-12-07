@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue"
 import { useI18n } from "vue-i18n"
-import { usePartnerStatisticsStore } from "@s/dashboard/statistics/partner-statistics"
+import { useStaffStatisticsStore } from "@s/dashboard/statistics/staff-statistics"
 import { useNotify } from "@/composables/notify/use-notify"
 import { HttpError } from "@/api"
 import * as partnersAPI from "@/api/modules/dashboard/partners/partners"
 import * as statisticsAPI from "@/api/modules/dashboard/statistics/statistics"
-import type { MonthsBarChartData } from "@c/charts/months-bar-chart/definitions/charts"
-import MonthsBarChart from "@c/charts/months-bar-chart/months-bar-chart.vue"
+import type { PartnerIncomeChartItem } from "@c/charts/partner-income-chart/definitions/partner-income-chart"
+import PartnerIncomeChart from "@c/charts/partner-income-chart/partner-income-chart.vue"
 import BDatePicker from "@c/common/b-date-picker/b-date-picker.vue"
 import BEmptyResult from "@c/common/b-empty/b-empty-result.vue"
 import ListLoadingState from "@c/common/b-loading-state/list-loading-state.vue"
@@ -26,29 +26,29 @@ import {
 const notify = useNotify()
 const { t } = useI18n()
 
-const partnerStatisticsStore = usePartnerStatisticsStore()
+const staffStatisticsStore = useStaffStatisticsStore()
 const minDate = ref(getAnalyticsStartJSDate())
 const maxDate = ref(getPreviousMonthJSDate())
 
-const partnerStatistics = ref<MonthsBarChartData>({})
+const partnerStatistics = ref<PartnerIncomeChartItem[]>([])
 const partners = ref<PartnerOptionItem[]>([])
 
 const filterDate = computed({
-    get: () => formatStringDateToJSDate(partnerStatisticsStore.filter.filters.date),
+    get: () => formatStringDateToJSDate(staffStatisticsStore.filter.filters.date),
     set: (value: Date | null) => {
-        partnerStatisticsStore.filter.filters.date = formatJSDateToStartDate(value)
+        staffStatisticsStore.filter.filters.date = formatJSDateToStartDate(value)
     },
 })
 
 const filterPartner = computed({
-    get: () => partnerStatisticsStore.filter.filters.partner_id,
+    get: () => staffStatisticsStore.filter.filters.partner_id,
     set: (value: number) => {
-        partnerStatisticsStore.filter.filters.partner_id = value
+        staffStatisticsStore.filter.filters.partner_id = value
     },
 })
 
 onMounted(async () => {
-    partnerStatisticsStore.setIsLoading(true)
+    staffStatisticsStore.setIsLoading(true)
 
     const isSelectedPartner = !!filterPartner.value
 
@@ -57,7 +57,7 @@ onMounted(async () => {
         partnersData,
     ] = await Promise.all([
         isSelectedPartner
-            ? statisticsAPI.getPartnerIncome(partnerStatisticsStore.filter)
+            ? statisticsAPI.getPartnerIncome(staffStatisticsStore.filter)
             : null,
         partnersAPI.options(),
     ])
@@ -75,32 +75,32 @@ onMounted(async () => {
     }
 
     partners.value = partnersData.list
-    partnerStatisticsStore.setIsLoading(false)
+    staffStatisticsStore.setIsLoading(false)
 })
 
 async function refreshStatisticsStaff() {
-    const { partner_id, date } = partnerStatisticsStore.filter.filters
+    const { partner_id, date } = staffStatisticsStore.filter.filters
 
     if (!partner_id || !date) return
 
-    partnerStatisticsStore.setIsLoading(true)
+    staffStatisticsStore.setIsLoading(true)
 
-    const partnerStatisticsData = await statisticsAPI.getPartnerIncome(partnerStatisticsStore.filter)
+    const partnerStatisticsData = await statisticsAPI.getPartnerIncome(staffStatisticsStore.filter)
 
     if (partnerStatisticsData instanceof HttpError) {
         notify.error()
-        partnerStatisticsStore.setIsLoading(false)
+        staffStatisticsStore.setIsLoading(false)
         return
     }
 
     partnerStatistics.value = partnerStatisticsData.list
-    partnerStatisticsStore.setIsLoading(false)
+    staffStatisticsStore.setIsLoading(false)
 }
 
 function onChangeFilter() {
-    if (!partnerStatisticsStore.isChanged) return
+    if (!staffStatisticsStore.isChanged) return
 
-    partnerStatisticsStore.commitFilter()
+    staffStatisticsStore.commitFilter()
     refreshStatisticsStaff()
 }
 
@@ -118,7 +118,7 @@ const hasPartnerStatistics = computed(() => Object.keys(partnerStatistics.value)
                     :min-date="minDate"
                     :max-date="maxDate"
                     view="month"
-                    :disabled="partnerStatisticsStore.isLoading"
+                    :disabled="staffStatisticsStore.isLoading"
                     class="filter-date"
                     @date-select="onChangeFilter"
                 />
@@ -128,7 +128,7 @@ const hasPartnerStatistics = computed(() => Object.keys(partnerStatistics.value)
                 <b-select
                     v-model="filterPartner"
                     :options="partners"
-                    :disabled="partnerStatisticsStore.isLoading"
+                    :disabled="staffStatisticsStore.isLoading"
                     option-label="name"
                     option-value="id"
                     filter
@@ -140,7 +140,7 @@ const hasPartnerStatistics = computed(() => Object.keys(partnerStatistics.value)
         </b-toolbar>
 
         <div class="chart-wrapper">
-            <list-loading-state v-if="partnerStatisticsStore.isLoading" />
+            <list-loading-state v-if="staffStatisticsStore.isLoading" />
 
             <b-empty-result
                 v-else-if="!filterPartner"
@@ -148,17 +148,16 @@ const hasPartnerStatistics = computed(() => Object.keys(partnerStatistics.value)
             />
 
             <b-empty-result
-                v-else-if="!partnerStatisticsStore.isLoading && !hasPartnerStatistics"
+                v-else-if="!staffStatisticsStore.isLoading && !hasPartnerStatistics"
                 title="Нет данных"
             />
 
-            <months-bar-chart
+            <partner-income-chart
                 v-else
                 :data="partnerStatistics"
                 :is-loading="false"
-                :has-partner="true"
                 :limit="6"
-                class="month-bar-chart"
+                class="partner-income-chart"
             />
         </div>
     </div>
@@ -173,9 +172,8 @@ const hasPartnerStatistics = computed(() => Object.keys(partnerStatistics.value)
     .chart-wrapper {
         margin-top: $indent-x2;
 
-        .month-bar-chart {
+        .partner-income-chart {
             min-height: 400px;
-            padding: $indent-x1 $indent-x3 0;
         }
     }
 

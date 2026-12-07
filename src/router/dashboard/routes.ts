@@ -160,6 +160,11 @@ const routes: RouteRecordRaw[] = [
                 name:      DashboardRouteName.DashboardStatisticsPartner,
                 component: () => import("@v/dashboard/statistics/partner-statistics/partner-statistics-view.vue"),
             },
+            {
+                path:      dashboardPaths.DashboardStatisticsPartnerPerformance,
+                name:      DashboardRouteName.DashboardStatisticsPartnerPerformance,
+                component: () => import("@v/dashboard/statistics/partner-performance-statistics/partner-performance-statistics-view.vue"),
+            },
         ],
     },
     {

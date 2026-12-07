@@ -50,6 +50,12 @@ export interface StaffDetailsRequest {
     date:       string
 }
 
+export interface StaffServicesRequest {
+    partner_id: number
+    staff_id:   number
+    date:       string
+}
+
 export interface StaffDetails {
     id:               number
     name:             string
@@ -68,4 +74,11 @@ export interface StaffDetails {
         average_sum:         MonthsBarChartData
         income_goods:        MonthsBarChartData
     }
+}
+
+export interface StaffServiceStatisticsItem {
+    service_id: number
+    title:      string
+    count:      number
+    total:      number
 }

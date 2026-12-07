@@ -9,7 +9,7 @@ import {
 } from "chart.js"
 import { useAppStore } from "@s/app/app"
 import type { ChartData } from "@c/charts/months-bar-chart/definitions/charts"
-import { getBackgroundColors, getCssVar } from "@c/charts/months-bar-chart/utils/months-bar-chart"
+import { getBackgroundColors, getCssVar } from "@c/charts/utils/charts"
 import ListLoadingState from "@c/common/b-loading-state/list-loading-state.vue"
 import { formatNumber } from "@/lib/utils"
 

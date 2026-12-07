@@ -19,7 +19,7 @@ import type {
     ChartData,
     MonthsBarChartData,
 } from "@c/charts/months-bar-chart/definitions/charts"
-import { getBackgroundColors } from "@c/charts/months-bar-chart/utils/months-bar-chart"
+import { getBackgroundColors } from "@c/charts/utils/charts"
 
 const props = withDefaults(
     defineProps<{

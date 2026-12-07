@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue"
+import { useI18n } from "vue-i18n"
 import PrimeColumn from "primevue/column"
 import PrimeDataTable from "primevue/datatable"
 import PrimeFloatLabel from "primevue/floatlabel"
 import { useAuthStore } from "@s/auth/auth"
-import { usePartnerStatisticsStore } from "@s/profile/statistics/partner-statistics"
+import { useStaffStatisticsStore } from "@s/profile/statistics/staff-statistics"
 import { useNotify } from "@/composables/notify/use-notify"
 import { HttpError } from "@/api"
 import type { UserPartnerItem } from "@/api/modules/partner/partner"
@@ -20,13 +21,14 @@ import BSelect from "@c/common/b-select/b-select.vue"
 import BTableText from "@c/common/b-table/b-table-text.vue"
 import BToolbar from "@c/common/b-toolbar/b-toolbar.vue"
 import BToolbarItem from "@c/common/b-toolbar/b-toolbar-item.vue"
+import BTooltipInfo from "@c/common/b-tooltip/b-tooltip-info.vue"
 import PortalPage from "@c/portal/portal-page/portal-page.vue"
 import StaffStatisticsDetails from "@v/profile/statistics/staff-statistics/components/staff-statistics-details.vue"
 import TableBodyCell from "@v/profile/statistics/staff-statistics/components/table-body-cell.vue"
 import type {
     StaffDetails,
     StaffStatisticsItem,
-} from "@v/profile/statistics/staff-statistics/definitions/statistic-staff"
+} from "@v/profile/statistics/staff-statistics/definitions/staff-statistics"
 import {
     formatJSDateToStartDate,
     formatStringDateToJSDate,
@@ -36,10 +38,11 @@ import {
 import { $sanitizeHtml } from "@/lib/sanitize-html"
 import { clearName, clearSpecialization } from "@/lib/utils"
 
+const { t } = useI18n()
 const notify = useNotify()
 const authStore = useAuthStore()
 
-const partnerStatisticsStore = usePartnerStatisticsStore()
+const staffStatisticsStore = useStaffStatisticsStore()
 const minDate = ref(getAnalyticsStartJSDate())
 const maxDate = ref(getPreviousMonthJSDate())
 
@@ -52,25 +55,25 @@ const staffDetailsLoading = ref<Record<number, boolean>>({})
 const expandedRows = ref<Record<number, boolean>>({})
 
 const filterDate = computed({
-    get: () => formatStringDateToJSDate(partnerStatisticsStore.filter.filters.date),
+    get: () => formatStringDateToJSDate(staffStatisticsStore.filter.filters.date),
     set: (value: Date | null) => {
-        partnerStatisticsStore.filter.filters.date = formatJSDateToStartDate(value)
+        staffStatisticsStore.filter.filters.date = formatJSDateToStartDate(value)
     },
 })
 
 const filterPartner = computed({
     get: () => {
-        return partnerStatisticsStore.filter.filters.partner_id
+        return staffStatisticsStore.filter.filters.partner_id
     },
     set: (value: number | null) => {
-        partnerStatisticsStore.filter.filters.partner_id = value
+        staffStatisticsStore.filter.filters.partner_id = value
     },
 })
 
 const isSelectedPartner = computed(() => !!filterPartner.value)
 
 onMounted(async () => {
-    partnerStatisticsStore.setIsLoading(true)
+    staffStatisticsStore.setIsLoading(true)
 
     const userPartner = authStore.partner
     if (userPartner?.id) {
@@ -87,12 +90,12 @@ onMounted(async () => {
         partnersResponse,
     ] = await Promise.all([
         isSelectedPartner.value
-            ? statisticsAPI.getStaffCompare(partnerStatisticsStore.filter)
+            ? statisticsAPI.getStaffCompare(staffStatisticsStore.filter)
             : null,
         isSelectedPartner.value
             ? statisticsAPI.getTotalCompareStats({
-                partner_id: partnerStatisticsStore.filter.filters.partner_id,
-                date:       partnerStatisticsStore.filter.filters.date,
+                partner_id: staffStatisticsStore.filter.filters.partner_id,
+                date:       staffStatisticsStore.filter.filters.date,
             })
             : null,
         partnerAPI.userPartners(),
@@ -116,21 +119,21 @@ onMounted(async () => {
     }
 
     userPartners.value = partnersResponse.partners
-    partnerStatisticsStore.setIsLoading(false)
+    staffStatisticsStore.setIsLoading(false)
 })
 
 async function refreshStaffStatistics() {
-    const { partner_id, date } = partnerStatisticsStore.filter.filters
+    const { partner_id, date } = staffStatisticsStore.filter.filters
 
     if (!partner_id || !date) return
 
-    partnerStatisticsStore.setIsLoading(true)
+    staffStatisticsStore.setIsLoading(true)
 
     const [
         staffStatisticsResponse,
         totalCompareStatisticsResponse,
     ] = await Promise.all([
-        statisticsAPI.getStaffCompare(partnerStatisticsStore.filter),
+        statisticsAPI.getStaffCompare(staffStatisticsStore.filter),
         statisticsAPI.getTotalCompareStats({ partner_id, date }),
     ])
 
@@ -139,7 +142,7 @@ async function refreshStaffStatistics() {
         totalCompareStatisticsResponse instanceof HttpError
     ) {
         notify.error()
-        partnerStatisticsStore.setIsLoading(false)
+        staffStatisticsStore.setIsLoading(false)
         return
     }
 
@@ -150,19 +153,19 @@ async function refreshStaffStatistics() {
     staffDetailsLoading.value = {}
     expandedRows.value = {}
 
-    partnerStatisticsStore.setIsLoading(false)
+    staffStatisticsStore.setIsLoading(false)
 }
 
 function onChangeFilter() {
-    if (!partnerStatisticsStore.isChanged) return
+    if (!staffStatisticsStore.isChanged) return
 
-    partnerStatisticsStore.commitFilter()
+    staffStatisticsStore.commitFilter()
     refreshStaffStatistics()
 }
 
 async function onRowExpand(event: { data: StaffStatisticsItem }) {
     const staff_id = event.data.staff_id
-    const { partner_id, date } = partnerStatisticsStore.filter.filters
+    const { partner_id, date } = staffStatisticsStore.filter.filters
 
     if (
         staffDetails.value[staff_id] ||
@@ -208,7 +211,7 @@ async function onRowExpand(event: { data: StaffStatisticsItem }) {
                         :min-date="minDate"
                         :max-date="maxDate"
                         view="month"
-                        :disabled="partnerStatisticsStore.isLoading"
+                        :disabled="staffStatisticsStore.isLoading"
                         class="filter-date"
                         @date-select="onChangeFilter"
                     />
@@ -221,7 +224,7 @@ async function onRowExpand(event: { data: StaffStatisticsItem }) {
                     <b-select
                         v-model="filterPartner"
                         :options="userPartners"
-                        :disabled="partnerStatisticsStore.isLoading"
+                        :disabled="staffStatisticsStore.isLoading"
                         option-label="name"
                         option-value="id"
                         filter
@@ -235,7 +238,7 @@ async function onRowExpand(event: { data: StaffStatisticsItem }) {
 
         <div class="table-wrapper">
             <list-loading-state
-                v-if="partnerStatisticsStore.isLoading"
+                v-if="staffStatisticsStore.isLoading"
                 width-border
                 class="bg-transparent pa-x2"
             />
@@ -247,7 +250,7 @@ async function onRowExpand(event: { data: StaffStatisticsItem }) {
             />
 
             <b-empty-result
-                v-else-if="!partnerStatisticsStore.isLoading && !staffStatistics.length"
+                v-else-if="!staffStatisticsStore.isLoading && !staffStatistics.length"
                 title="Нет данных"
                 width-border
             />
@@ -523,6 +526,7 @@ async function onRowExpand(event: { data: StaffStatisticsItem }) {
                 >
                     <template #header>
                         <div v-html="$sanitizeHtml('Возвращаемость')" />
+                        <b-tooltip-info :value="t('mc.dashboard.statistics.staff.tooltip.retentionPercent')" />
                     </template>
 
                     <template #body="{ data }">
@@ -586,6 +590,7 @@ async function onRowExpand(event: { data: StaffStatisticsItem }) {
                 >
                     <template #header>
                         <div v-html="$sanitizeHtml('KPI')" />
+                        <b-tooltip-info :value="t('mc.dashboard.statistics.staff.tooltip.servicesPerVisit')" />
                     </template>
 
                     <template #body="{ data }">
@@ -723,15 +728,15 @@ async function onRowExpand(event: { data: StaffStatisticsItem }) {
             &-work-days-count,
             &-visits-count,
             &-services-count,
-            &-visits-per-service,
-            &-services-per-visit {
+            &-visits-per-service {
                 @include col-fixed(90px);
             }
 
             &-rating,
             &-income-total,
             &-average_sum,
-            &-clien-return {
+            &-clien-return,
+            &-services-per-visit {
                 @include col-fixed(110px);
             }
 

@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from "vue"
 import { useI18n } from "vue-i18n"
 import PrimeColumn from "primevue/column"
 import PrimeDataTable from "primevue/datatable"
-import { usePartnerStatisticsStore } from "@s/dashboard/statistics/partner-statistics"
+import { useStaffStatisticsStore } from "@s/dashboard/statistics/staff-statistics"
 import { useNotify } from "@/composables/notify/use-notify"
 import { HttpError } from "@/api"
 import * as partnersAPI from "@/api/modules/dashboard/partners/partners"
@@ -16,6 +16,7 @@ import BSelect from "@c/common/b-select/b-select.vue"
 import BTableText from "@c/common/b-table/b-table-text.vue"
 import BToolbar from "@c/common/b-toolbar/b-toolbar.vue"
 import BToolbarItem from "@c/common/b-toolbar/b-toolbar-item.vue"
+import BTooltipInfo from "@c/common/b-tooltip/b-tooltip-info.vue"
 import type { PartnerOptionItem } from "@v/dashboard/partners/company/list/definitions/partners"
 import type { StaffStatisticsItem } from "@v/dashboard/statistics/staff-statistics/definitions/statistic-staff"
 import {
@@ -29,7 +30,7 @@ import { clearName, clearSpecialization } from "@/lib/utils"
 const notify = useNotify()
 const { t } = useI18n()
 
-const partnerStatisticsStore = usePartnerStatisticsStore()
+const staffStatisticsStore = useStaffStatisticsStore()
 const minDate = ref(getAnalyticsStartJSDate())
 const maxDate = ref(getPreviousMonthJSDate())
 
@@ -37,21 +38,21 @@ const staffStatistics = ref<StaffStatisticsItem[]>([])
 const partners = ref<PartnerOptionItem[]>([])
 
 const filterDate = computed({
-    get: () => formatStringDateToJSDate(partnerStatisticsStore.filter.filters.date),
+    get: () => formatStringDateToJSDate(staffStatisticsStore.filter.filters.date),
     set: (value: Date | null) => {
-        partnerStatisticsStore.filter.filters.date = formatJSDateToStartDate(value)
+        staffStatisticsStore.filter.filters.date = formatJSDateToStartDate(value)
     },
 })
 
 const filterPartner = computed({
-    get: () => partnerStatisticsStore.filter.filters.partner_id,
+    get: () => staffStatisticsStore.filter.filters.partner_id,
     set: (value: number) => {
-        partnerStatisticsStore.filter.filters.partner_id = value
+        staffStatisticsStore.filter.filters.partner_id = value
     },
 })
 
 onMounted(async () => {
-    partnerStatisticsStore.setIsLoading(true)
+    staffStatisticsStore.setIsLoading(true)
 
     const isSelectedPartner = !!filterPartner.value
 
@@ -60,7 +61,7 @@ onMounted(async () => {
         partnersData,
     ] = await Promise.all([
         isSelectedPartner
-            ? statisticsAPI.getStaffList(partnerStatisticsStore.filter)
+            ? statisticsAPI.getStaffList(staffStatisticsStore.filter)
             : null,
         partnersAPI.options(),
     ])
@@ -78,32 +79,32 @@ onMounted(async () => {
     }
 
     partners.value = partnersData.list
-    partnerStatisticsStore.setIsLoading(false)
+    staffStatisticsStore.setIsLoading(false)
 })
 
 async function refreshStaffStatistics() {
-    const { partner_id, date } = partnerStatisticsStore.filter.filters
+    const { partner_id, date } = staffStatisticsStore.filter.filters
 
     if (!partner_id || !date) return
 
-    partnerStatisticsStore.setIsLoading(true)
+    staffStatisticsStore.setIsLoading(true)
 
-    const staffStatisticsData = await statisticsAPI.getStaffList(partnerStatisticsStore.filter)
+    const staffStatisticsData = await statisticsAPI.getStaffList(staffStatisticsStore.filter)
 
     if (staffStatisticsData instanceof HttpError) {
         notify.error()
-        partnerStatisticsStore.setIsLoading(false)
+        staffStatisticsStore.setIsLoading(false)
         return
     }
 
     staffStatistics.value = staffStatisticsData.list
-    partnerStatisticsStore.setIsLoading(false)
+    staffStatisticsStore.setIsLoading(false)
 }
 
 function onChangeFilter() {
-    if (!partnerStatisticsStore.isChanged) return
+    if (!staffStatisticsStore.isChanged) return
 
-    partnerStatisticsStore.commitFilter()
+    staffStatisticsStore.commitFilter()
     refreshStaffStatistics()
 }
 
@@ -126,7 +127,7 @@ function workDaysCount(data: StaffStatisticsItem) {
                     :min-date="minDate"
                     :max-date="maxDate"
                     view="month"
-                    :disabled="partnerStatisticsStore.isLoading"
+                    :disabled="staffStatisticsStore.isLoading"
                     class="filter-date"
                     @date-select="onChangeFilter"
                 />
@@ -136,7 +137,7 @@ function workDaysCount(data: StaffStatisticsItem) {
                 <b-select
                     v-model="filterPartner"
                     :options="partners"
-                    :disabled="partnerStatisticsStore.isLoading"
+                    :disabled="staffStatisticsStore.isLoading"
                     option-label="name"
                     option-value="id"
                     filter
@@ -148,7 +149,7 @@ function workDaysCount(data: StaffStatisticsItem) {
         </b-toolbar>
 
         <div class="table-wrapper">
-            <list-loading-state v-if="partnerStatisticsStore.isLoading" />
+            <list-loading-state v-if="staffStatisticsStore.isLoading" />
 
             <b-empty-result
                 v-else-if="!filterPartner"
@@ -156,7 +157,7 @@ function workDaysCount(data: StaffStatisticsItem) {
             />
 
             <b-empty-result
-                v-else-if="!partnerStatisticsStore.isLoading && !staffStatistics.length"
+                v-else-if="!staffStatisticsStore.isLoading && !staffStatistics.length"
                 title="Нет данных"
             />
 
@@ -322,6 +323,7 @@ function workDaysCount(data: StaffStatisticsItem) {
                 >
                     <template #header>
                         <b-table-text text="Возвращаемость" />
+                        <b-tooltip-info :value="t('mc.dashboard.statistics.staff.tooltip.retentionPercent')" />
                     </template>
 
                     <template #body="{ data }">
@@ -361,6 +363,7 @@ function workDaysCount(data: StaffStatisticsItem) {
                 >
                     <template #header>
                         <b-table-text text="KPI" />
+                        <b-tooltip-info :value="t('mc.dashboard.statistics.staff.tooltip.servicesPerVisit')" />
                     </template>
 
                     <template #body="{ data }">
@@ -407,12 +410,20 @@ function workDaysCount(data: StaffStatisticsItem) {
             &-services-with-transactions,
             &-rating,
             &-fullness-percent,
-            &-retention-percent,
             &-clien-new,
             &-client-return,
             &-work-days-count,
             &-services-per-visit {
                 @include col-fixed(110px);
+            }
+
+            &-retention-percent {
+                @include col-fixed(118px);
+
+                .b-table-text {
+                    padding-right: $indent-x1;
+                    margin-right: -$indent-x1;
+                }
             }
         }
     }

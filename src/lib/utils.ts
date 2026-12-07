@@ -43,6 +43,22 @@ export function formatNumber(value: number) {
     return formatPrice(value, 0)
 }
 
+export function formatPercent(value: number | null | undefined): string | null {
+    if (value == null) return null
+
+    const formatted = value.toLocaleString("ru-RU", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2,
+    })
+
+    return `${formatted} %`
+}
+
+export function formatRound(value: number): string {
+    const rounded = Math.round(value * 100) / 100
+    return rounded.toFixed(2)
+}
+
 export function toString(value: number | string) {
     return value.toString()
 }

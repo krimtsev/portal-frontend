@@ -6,7 +6,7 @@ import PrimeProgressBar from "primevue/progressbar"
 import BInputError from "@c/common/b-input-error/b-input-error.vue"
 import BSvg from "@c/common/b-svg/b-svg.vue"
 import { bytesToMegabytes, megabytesToBytes } from "@/lib/format-size"
-import { DEFAULT_FILES_LIMIT, DEFAULT_MAX_SIZE_MB } from "@/constants/files.ts"
+import { DEFAULT_FILES_LIMIT, DEFAULT_MAX_SIZE_MB } from "@/constants/files"
 import { ALL_ACCEPT } from "@/constants/mime-types"
 import i18n from "@/plugins/i18n"
 

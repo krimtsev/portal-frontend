@@ -7,7 +7,7 @@ import {
     Chart,
     LinearScale,
 } from "chart.js"
-import { getCssVar } from "@c/charts/months-bar-chart/utils/months-bar-chart"
+import { getCssVar } from "@c/charts/utils/charts"
 import ListLoadingState from "@c/common/b-loading-state/list-loading-state.vue"
 import type { MangoCallsData } from "@v/dashboard/panel/definitions/panel"
 import { formatNumber } from "@/lib/utils"

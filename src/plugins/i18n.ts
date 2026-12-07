@@ -1,5 +1,6 @@
 import ruRU from "@a/locales/ru-RU.json"
 import { createI18n, type I18nOptions } from "vue-i18n"
+import { Settings } from "luxon"
 
 const options: I18nOptions = {
     legacy:         false,
@@ -75,6 +76,12 @@ const options: I18nOptions = {
 }
 
 const i18n = createI18n<false, typeof options>(options)
+
+export function setI18nLanguage(locale: string) {
+    i18n.global.locale.value = locale
+    Settings.defaultLocale = locale.split("-")[0]
+    document.querySelector("html")?.setAttribute("lang", locale)
+}
 
 export default i18n
 

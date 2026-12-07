@@ -1,12 +1,13 @@
 export const profilePaths = {
-    Profile:                "/profile",
-    ProfileUserProfile:     "/profile/user-profile",
-    ProfileChangePassword:  "/profile/change-password",
-    ProfileStatisticsStaff: "/profile/statistics/staff",
-    ProfileTelnumsIncoming: "/profile/telnums/incoming",
-    ProfileTeam:            "/profile/team",
-    ProfileBankDetails:     "/profile/bank-details",
-    ProfileBankDetail:      "/profile/bank-details/:id",
+    Profile:                  "/profile",
+    ProfileUserProfile:       "/profile/user-profile",
+    ProfileChangePassword:    "/profile/change-password",
+    ProfileStatisticsStaff:   "/profile/statistics/staff",
+    ProfileStatisticsPartner: "/profile/statistics/partner",
+    ProfileTelnumsIncoming:   "/profile/telnums/incoming",
+    ProfileTeam:              "/profile/team",
+    ProfileBankDetails:       "/profile/bank-details",
+    ProfileBankDetail:        "/profile/bank-details/:id",
 
     // Заявки
     ProfileTicket:              "/profile/ticket/:id",

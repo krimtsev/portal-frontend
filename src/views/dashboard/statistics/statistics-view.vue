@@ -16,12 +16,16 @@ interface PageTab {
 
 const pagesTabs: PageTab[] = [
     {
+        id:   DashboardRouteName.DashboardStatisticsPartner,
+        text: "Статистика по филиалам",
+    },
+    {
         id:   DashboardRouteName.DashboardStatisticsStaff,
         text: "Статистика по сотрудникам",
     },
     {
-        id:   DashboardRouteName.DashboardStatisticsPartner,
-        text: "Статистика по филиалам",
+        id:   DashboardRouteName.DashboardStatisticsPartnerPerformance,
+        text: "Показатели по филиалам",
     },
 ]
 

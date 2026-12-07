@@ -16,6 +16,7 @@ export enum DashboardRouteName {
     DashboardRoyaltyPercent = "DashboardRoyaltyPercent",
     DashboardRoyaltyRecords = "DashboardRoyaltyRecords",
     DashboardStatisticsStaff = "DashboardStatisticsStaff",
+    DashboardStatisticsPartnerPerformance = "DashboardStatisticsPartnerPerformance",
     DashboardStatisticsPartner = "DashboardStatisticsPartner",
     DashboardEventCalendarList = "DashboardEventCalendarList",
     DashboardEventCalendar = "DashboardEventCalendar",

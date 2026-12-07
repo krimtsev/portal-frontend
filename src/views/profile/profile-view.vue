@@ -44,6 +44,18 @@ const appStore = useAppStore()
                 />
             </div>
 
+            <div
+                v-if="!appStore.isLapki"
+                class="col-3 tablet-col-4 mobile-col-12"
+            >
+                <portal-section-card
+                    icon="pi-briefcase"
+                    title="Аналитика по филиалу"
+                    description="Получите ключевые отчеты и метрики для оценки работы филиала. Анализируйте производительность, финансовые показатели и другие ключевые данные."
+                    @click="goTo(ProfileRouteName.ProfileStatisticsPartner)"
+                />
+            </div>
+
             <div class="col-3 tablet-col-4 mobile-col-12">
                 <portal-section-card
                     icon="pi-phone"

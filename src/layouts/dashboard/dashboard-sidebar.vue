@@ -116,10 +116,11 @@ const items = computed<DashboardMenuItem[]>(() => {
             key:         "statistics",
             label:       t("mc.dashboard.sidebar.statistics"),
             icon:        "pi pi-chart-bar",
-            route:       dashboardPaths.DashboardStatisticsStaff,
+            route:       dashboardPaths.DashboardStatisticsPartner,
             activeNames: [
-                DashboardRouteName.DashboardStatisticsStaff,
                 DashboardRouteName.DashboardStatisticsPartner,
+                DashboardRouteName.DashboardStatisticsStaff,
+                DashboardRouteName.DashboardStatisticsPartnerPerformance,
             ],
         })
     }

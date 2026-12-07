@@ -1,17 +1,31 @@
 <script setup lang="ts">
-import { computed } from "vue"
+import { computed, ref } from "vue"
+import { useStaffStatisticsStore } from "@s/profile/statistics/staff-statistics"
+import { useNotify } from "@/composables/notify/use-notify"
+import { HttpError } from "@/api"
+import * as statisticsAPI from "@/api/modules/statistics/statistics"
 import MonthsBarChart from "@c/charts/months-bar-chart/months-bar-chart.vue"
+import BButtonIcon from "@c/common/b-button-icon/b-button-icon.vue"
 import BImage from "@c/common/b-image/b-image.vue"
 import BSvg from "@c/common/b-svg/b-svg.vue"
-import type { StaffDetails } from "@v/profile/statistics/staff-statistics/definitions/statistic-staff"
-import { clearName, clearSpecialization, formatPrice } from "@/lib/utils"
+import type { StaffDetails } from "@v/profile/statistics/staff-statistics/definitions/staff-statistics"
+import { exportXLS } from "@v/profile/statistics/staff-statistics/utils/staff-statistics"
+import {
+    clearName,
+    clearSpecialization,
+    formatPrice,
+} from "@/lib/utils"
 
 
-interface Props {
+const props = defineProps<{
     details: StaffDetails
-}
+}>()
 
-const props = defineProps<Props>()
+const notify = useNotify()
+
+const staffStatisticsStore = useStaffStatisticsStore()
+
+const isLoading = ref(false)
 
 const additional_services = computed(() => {
     return props.details.history.additional_services[props.details.date].value
@@ -36,6 +50,30 @@ const average_sum_percent = computed(() => {
 const income_goods_percent = computed(() => {
     return props.details.history.income_goods[props.details.date].percent ?? 0
 })
+
+async function onDownload() {
+    isLoading.value = true
+
+    const staff_id = props.details.id
+    const { partner_id, date } = staffStatisticsStore.filter.filters
+
+    if (!partner_id || !date) return
+
+    const services = await statisticsAPI.getStaffServices({
+        staff_id,
+        partner_id,
+        date,
+    })
+
+    if (services instanceof HttpError) {
+        notify.error()
+        return
+    }
+
+    await exportXLS(services.data, props.details)
+
+    isLoading.value = false
+}
 </script>
 
 <template>
@@ -64,7 +102,17 @@ const income_goods_percent = computed(() => {
             class="grid-item"
             :class="additional_services_percent < 0 ? 'trend-negative' : 'trend-positive'"
         >
-            <div class="title"> Дополнительные услуги </div>
+            <div class="header-wrapper">
+                <div class="title"> Дополнительные услуги</div>
+
+                <b-button-icon
+                    icon="pi pi-download"
+                    severity="contrast"
+                    :disabled="isLoading"
+                    :is-loading="isLoading"
+                    @click="onDownload"
+                />
+            </div>
 
             <div class="sum">
                 <span class="currency">₽</span>
@@ -186,6 +234,12 @@ const income_goods_percent = computed(() => {
             .sum .arrow {
                 color: var(--p-statistics-details-trend-positive-arrow-color);
             }
+        }
+
+        .header-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .title {

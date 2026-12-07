@@ -1,7 +1,7 @@
 import { createPinia } from "pinia"
 import { createApp } from "vue"
 import App from "./App.vue"
-import i18n from "./plugins/i18n"
+import i18n, { setI18nLanguage } from "./plugins/i18n"
 import router from "@/router"
 
 import(/* webpackChunkName: "fonts" */"@a/styles/fonts.css")
@@ -15,8 +15,9 @@ import PrimeTooltip from "primevue/tooltip"
 import { themeConfig } from "./plugins/prime/prime-vue"
 import GlowDirective from "@/directives/glow"
 
-
 const pinia = createPinia()
+
+setI18nLanguage("ru-RU")
 
 createApp(App)
     .use(pinia)

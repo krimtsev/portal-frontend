@@ -26,6 +26,11 @@ const routes: RouteRecordRaw[] = [
         component: () => import("@v/profile/statistics/staff-statistics/staff-statistics-view.vue"),
     },
     {
+        path:      profilePaths.ProfileStatisticsPartner,
+        name:      ProfileRouteName.ProfileStatisticsPartner,
+        component: () => import("@v/profile/statistics/partner-statistics/partner-statistics-view.vue"),
+    },
+    {
         path:      profilePaths.ProfileTelnumsIncoming,
         name:      ProfileRouteName.ProfileTelnumsIncoming,
         component: () => import("@v/profile/telnums-incoming/telnums-incoming-view.vue"),
