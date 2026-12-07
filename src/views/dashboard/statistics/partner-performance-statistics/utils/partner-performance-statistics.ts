@@ -5,6 +5,7 @@ import { downloadExternalFile } from "@/lib/files.ts"
 import type { PartnerPerformanceListItem } from "@v/dashboard/statistics/partner-performance-statistics/definitions/partner-performance-statistics"
 import { formatRound } from "@/lib/utils"
 
+
 export async function exportXLS(partners: PartnerPerformanceListItem[]) {
     const date = DateTime.now().toFormat("dd.MM.yyyy")
     const workbook = new ExcelJS.Workbook()
@@ -30,7 +31,6 @@ export async function exportXLS(partners: PartnerPerformanceListItem[]) {
         { header: "Заполняемость, %", key: "fullness_percent", width: 20 },
     ]
 
-    const fallbackValue = formatRound(0)
     partners.forEach((partner) => {
         worksheet.addRow({
             id:         partner.id,
@@ -39,12 +39,12 @@ export async function exportXLS(partners: PartnerPerformanceListItem[]) {
             status:     partner.disabled
                 ? i18n.global.t("mc.dashboard.partners.state.disabled")
                 : i18n.global.t("mc.dashboard.partners.state.active"),
-            income_total:            partner.income_total || fallbackValue,
-            income_goods:            partner.income_goods || fallbackValue,
-            income_services:         partner.income_services || fallbackValue,
-            income_average:          partner.income_average || fallbackValue,
-            income_average_services: partner.income_average_services || fallbackValue,
-            fullness_percent:        partner.fullness_percent || fallbackValue,
+            income_total:            formatRound(partner.income_total ?? 0),
+            income_goods:            formatRound(partner.income_goods ?? 0),
+            income_services:         formatRound(partner.income_services ?? 0),
+            income_average:          formatRound(partner.income_average ?? 0),
+            income_average_services: formatRound(partner.income_average_services ?? 0),
+            fullness_percent:        partner.fullness_percent,
         })
     })
 
