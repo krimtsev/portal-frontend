@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue"
 import { useI18n } from "vue-i18n"
+import PrimeFloatLabel from "primevue/floatlabel"
 import { useAuthStore } from "@s/auth/auth"
 import { usePartnerStatisticsStore } from "@s/profile/statistics/partner-statistics"
 import { useNotify } from "@/composables/notify/use-notify"
@@ -151,32 +152,38 @@ function onChangeFilter() {
             no-paddings
             class="bg-transparent"
         >
-            <b-toolbar-item header="Период">
-                <b-date-picker
-                    v-model="filterDate"
-                    :placeholder="t('mc.common.placeholder.period')"
-                    date-format="MM yy"
-                    :min-date="minDate"
-                    :max-date="maxDate"
-                    view="month"
-                    :disabled="partnerStatisticsStore.isLoading"
-                    class="filter-date"
-                    @date-select="onChangeFilter"
-                />
+            <b-toolbar-item>
+                <prime-float-label variant="on">
+                    <b-date-picker
+                        v-model="filterDate"
+                        :placeholder="t('mc.common.placeholder.period')"
+                        date-format="MM yy"
+                        :min-date="minDate"
+                        :max-date="maxDate"
+                        view="month"
+                        :disabled="partnerStatisticsStore.isLoading"
+                        class="filter-date"
+                        @date-select="onChangeFilter"
+                    />
+                    <label for="filter-date">Период</label>
+                </prime-float-label>
             </b-toolbar-item>
 
-            <b-toolbar-item header="Филиал">
-                <b-select
-                    v-model="filterPartner"
-                    :options="userPartners"
-                    :disabled="partnerStatisticsStore.isLoading"
-                    option-label="name"
-                    option-value="id"
-                    filter
-                    :placeholder="t('mc.common.placeholder.partner')"
-                    class="filter-partner"
-                    @change="onChangeFilter"
-                />
+            <b-toolbar-item>
+                <prime-float-label variant="on">
+                    <b-select
+                        v-model="filterPartner"
+                        :options="userPartners"
+                        :disabled="partnerStatisticsStore.isLoading"
+                        option-label="name"
+                        option-value="id"
+                        filter
+                        :placeholder="t('mc.common.placeholder.partner')"
+                        class="filter-partner"
+                        @change="onChangeFilter"
+                    />
+                    <label for="filter-partner">Филиал</label>
+                </prime-float-label>
             </b-toolbar-item>
         </b-toolbar>
 
