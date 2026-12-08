@@ -145,10 +145,12 @@ const avatarLabel = computed(() => {
         .p-menubar-item {
             .p-menubar-item-content {
                 border: 1px solid var(--p-menubar-item-border-color);
-                overflow: hidden;
+                overflow: visible;
+                position: relative;
 
                 .p-menubar-item-link {
                     padding: calc($indent-x2 - 2px)  $indent-x2;
+                    border-radius: inherit;
                 }
             }
 
@@ -160,20 +162,16 @@ const avatarLabel = computed(() => {
             }
 
             &.adt {
-                position: relative;
-
-                .p-menubar-item-content:before {
-                    content: "";
+                > .p-menubar-item-content::before {
+                    content: " ";
                     position: absolute;
                     bottom: 75%;
-                    right: 0px;
+                    right: 0;
                     z-index: 2;
                     color: var(--p-surface-0);
                     background: var(--p-red-600);
-                    padding: 6px 6px;
+                    padding: 6px;
                     border-radius: 16px;
-
-                    /* Добавляем анимацию */
                     animation: pulse 1.5s infinite;
                 }
             }

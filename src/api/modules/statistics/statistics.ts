@@ -11,6 +11,7 @@ import type {
 import type { TotalCompareStatistics } from "@/api/modules/statistics/definitions/statistics"
 import type { PartnerStatisticsFilters } from "@s/profile/statistics/partner-statistics"
 import type { PartnerIncomeChartItem } from "@c/charts/partner-income-chart/definitions/partner-income-chart"
+import type { PartnerRatingState } from "@v/profile/statistics/partner-statistics/definitions/partner-statistics"
 
 export async function getStaffCompare(params: ListQueryFilter<StaffStatisticsFilters>) {
     return await http.get<{ list: StaffStatisticsItem[] }>("statistics/staff/compare", { params })
@@ -30,4 +31,8 @@ export async function getStaffServices(params: StaffServicesRequest) {
 
 export async function getPartnerIncome(params: ListQueryFilter<PartnerStatisticsFilters>) {
     return await http.get<{ list: PartnerIncomeChartItem[] }>("statistics/partner/income", { params })
+}
+
+export async function getPartnerRating(params: ListQueryFilter<PartnerStatisticsFilters>) {
+    return await http.get<{ data: PartnerRatingState }>("statistics/partner/rating", { params })
 }

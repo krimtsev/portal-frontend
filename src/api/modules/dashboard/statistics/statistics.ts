@@ -5,6 +5,7 @@ import type { StaffStatisticsItem } from "@v/dashboard/statistics/staff-statisti
 import type { PartnerIncomeChartItem } from "@c/charts/partner-income-chart/definitions/partner-income-chart"
 import type { PartnerPerformanceStatisticsFilters } from "@s/dashboard/statistics/partner-performance-statistics"
 import type {
+    PartnerPerformanceExportItem,
     PartnerPerformanceListItem,
 } from "@v/dashboard/statistics/partner-performance-statistics/definitions/partner-performance-statistics"
 
@@ -22,5 +23,5 @@ export async function getPartnerPerformanceList(paginationFilter: PaginationFilt
 }
 
 export async function partnerPerformanceExportData(params: ListQueryFilter<PartnerPerformanceStatisticsFilters>) {
-    return await http.get<PartnerPerformanceListItem[]>("dashboard/statistics/partner-performance/export", { params })
+    return await http.get<PartnerPerformanceExportItem[]>("dashboard/statistics/partner-performance/export", { params })
 }

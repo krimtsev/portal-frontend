@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue"
 import { useI18n } from "vue-i18n"
+import { useAuthStore } from "@s/auth/auth"
 import { usePartnerStatisticsStore } from "@s/profile/statistics/partner-statistics"
 import { useNotify } from "@/composables/notify/use-notify"
 import { HttpError } from "@/api"
@@ -15,6 +16,9 @@ import ListLoadingState from "@c/common/b-loading-state/list-loading-state.vue"
 import BSelect from "@c/common/b-select/b-select.vue"
 import BToolbar from "@c/common/b-toolbar/b-toolbar.vue"
 import BToolbarItem from "@c/common/b-toolbar/b-toolbar-item.vue"
+import PortalPage from "@c/portal/portal-page/portal-page.vue"
+import RatingCard from "@v/profile/statistics/partner-statistics/components/rating-card.vue"
+import type { PartnerRatingState } from "@v/profile/statistics/partner-statistics/definitions/partner-statistics"
 import {
     formatJSDateToStartDate,
     formatStringDateToJSDate,
@@ -26,12 +30,18 @@ import {
 const notify = useNotify()
 const { t } = useI18n()
 
+const authStore = useAuthStore()
 const partnerStatisticsStore = usePartnerStatisticsStore()
 const minDate = ref(getAnalyticsStartJSDate())
 const maxDate = ref(getPreviousMonthJSDate())
 
 const partnerStatistics = ref<PartnerIncomeChartItem[]>([])
-const partners = ref<UserPartnerItem[]>([])
+const userPartners = ref<UserPartnerItem[]>([])
+
+const partnerRating = ref<PartnerRatingState>({
+    place: null,
+    total: null,
+})
 
 const filterDate = computed({
     get: () => formatStringDateToJSDate(partnerStatisticsStore.filter.filters.date),
@@ -50,20 +60,34 @@ const filterPartner = computed({
 onMounted(async () => {
     partnerStatisticsStore.setIsLoading(true)
 
+    const userPartner = authStore.partner
+    if (userPartner?.id) {
+        filterPartner.value = userPartner.id
+        userPartners.value = [{
+            id:   userPartner.id,
+            name: userPartner.name,
+        }]
+    }
+
     const isSelectedPartner = !!filterPartner.value
 
     const [
         partnerStatisticsData,
+        partnerRatingData,
         partnersData,
     ] = await Promise.all([
         isSelectedPartner
             ? statisticsAPI.getPartnerIncome(partnerStatisticsStore.filter)
+            : null,
+        isSelectedPartner
+            ? statisticsAPI.getPartnerRating(partnerStatisticsStore.filter)
             : null,
         partnerAPI.userPartners(),
     ])
 
     if (
         partnerStatisticsData instanceof HttpError ||
+        partnerRatingData instanceof HttpError ||
         partnersData instanceof HttpError
     ) {
         notify.error()
@@ -74,7 +98,11 @@ onMounted(async () => {
         partnerStatistics.value = partnerStatisticsData.list
     }
 
-    partners.value = partnersData.partners
+    if (partnerRatingData) {
+        partnerRating.value = partnerRatingData.data
+    }
+
+    userPartners.value = partnersData.partners
     partnerStatisticsStore.setIsLoading(false)
 })
 
@@ -85,15 +113,22 @@ async function refreshStatisticsStaff() {
 
     partnerStatisticsStore.setIsLoading(true)
 
-    const partnerStatisticsData = await statisticsAPI.getPartnerIncome(partnerStatisticsStore.filter)
+    const [partnerStatisticsData, partnerRatingData] = await Promise.all([
+        statisticsAPI.getPartnerIncome(partnerStatisticsStore.filter),
+        statisticsAPI.getPartnerRating(partnerStatisticsStore.filter),
+    ])
 
-    if (partnerStatisticsData instanceof HttpError) {
+    if (
+        partnerStatisticsData instanceof HttpError ||
+        partnerRatingData instanceof HttpError
+    ) {
         notify.error()
         partnerStatisticsStore.setIsLoading(false)
         return
     }
 
     partnerStatistics.value = partnerStatisticsData.list
+    partnerRating.value = partnerRatingData.data
     partnerStatisticsStore.setIsLoading(false)
 }
 
@@ -104,12 +139,18 @@ function onChangeFilter() {
     refreshStatisticsStaff()
 }
 
-const hasPartnerStatistics = computed(() => Object.keys(partnerStatistics.value).length)
 </script>
 
 <template>
-    <div class="partner-statistics-view">
-        <b-toolbar no-paddings>
+    <portal-page
+        title="Аналитика по филиалу"
+        class="partner-statistics-view"
+        without-right-side
+    >
+        <b-toolbar
+            no-paddings
+            class="bg-transparent"
+        >
             <b-toolbar-item header="Период">
                 <b-date-picker
                     v-model="filterDate"
@@ -127,7 +168,7 @@ const hasPartnerStatistics = computed(() => Object.keys(partnerStatistics.value)
             <b-toolbar-item header="Филиал">
                 <b-select
                     v-model="filterPartner"
-                    :options="partners"
+                    :options="userPartners"
                     :disabled="partnerStatisticsStore.isLoading"
                     option-label="name"
                     option-value="id"
@@ -139,48 +180,68 @@ const hasPartnerStatistics = computed(() => Object.keys(partnerStatistics.value)
             </b-toolbar-item>
         </b-toolbar>
 
-        <div class="chart-wrapper">
-            <list-loading-state v-if="partnerStatisticsStore.isLoading" />
+        <div class="table-wrapper">
+            <list-loading-state
+                v-if="partnerStatisticsStore.isLoading"
+                width-border
+                class="bg-transparent pa-x2"
+            />
 
             <b-empty-result
                 v-else-if="!filterPartner"
                 title="Необходимо выбрать филиал"
+                width-border
             />
 
             <b-empty-result
-                v-else-if="!partnerStatisticsStore.isLoading && !hasPartnerStatistics"
+                v-else-if="!partnerStatisticsStore.isLoading && !partnerStatistics.length"
                 title="Нет данных"
+                width-border
             />
 
-            <partner-income-chart
+            <div
                 v-else
-                :data="partnerStatistics"
-                :is-loading="false"
-                :limit="6"
-                class="partner-income-chart"
-            />
+                class="statistics-content"
+            >
+                <partner-income-chart
+                    :data="partnerStatistics"
+                    :is-loading="false"
+                    :limit="6"
+                    class="partner-income-chart"
+                />
+
+                <rating-card
+                    :place="partnerRating.place"
+                    :total="partnerRating.total"
+                    class="branch-rating-card"
+                />
+            </div>
         </div>
-    </div>
+    </portal-page>
 </template>
 
 <style scoped lang="scss">
 .partner-statistics-view {
-    @include list-view;
-
-    padding-top: $indent-x2;
-
-    .chart-wrapper {
+    .table-wrapper {
         margin-top: $indent-x2;
-
-        .partner-income-chart {
-            min-height: 400px;
-        }
     }
 
     .filter {
         &-date,
         &-partner {
             @include col-width(250px);
+        }
+    }
+
+    .statistics-content {
+        display: flex;
+        align-items: stretch;
+        gap: $indent-x2;
+
+        .partner-income-chart {
+            flex: 1 1 auto;
+            min-width: 0;
+            min-height: 400px;
         }
     }
 }

@@ -1,3 +1,5 @@
+import { PartnerTariff } from "@v/dashboard/partners/company/list/definitions/partners"
+
 export interface PartnerData {
     group_id:        number | null
     organization:    string
@@ -9,7 +11,7 @@ export interface PartnerData {
     yclients_id:     string
     mango_telnum:    string
     address:         string
-    tariff:          string | null
+    tariff:          PartnerTariff | null
     start_at:        string | null
     opened_at:       string | null
     disabled:        boolean

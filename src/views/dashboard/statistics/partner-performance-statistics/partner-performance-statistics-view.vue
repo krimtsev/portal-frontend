@@ -12,6 +12,7 @@ import BEmptyResult from "@c/common/b-empty/b-empty-result.vue"
 import BExport from "@c/common/b-export/b-export.vue"
 import BInputSearch from "@c/common/b-input-search/b-input-search.vue"
 import ListLoadingState from "@c/common/b-loading-state/list-loading-state.vue"
+import BSelect from "@c/common/b-select/b-select.vue"
 import BTableText from "@c/common/b-table/b-table-text.vue"
 import BToolbar from "@c/common/b-toolbar/b-toolbar.vue"
 import BToolbarItem from "@c/common/b-toolbar/b-toolbar-item.vue"
@@ -27,7 +28,9 @@ import {
     getAnalyticsStartJSDate,
     getPreviousMonthJSDate,
 } from "@/lib/date-helpers"
-import { formatNumber, formatPercent } from "@/lib/utils.ts"
+import { disabledToStatus, statusToDisabled } from "@/lib/status.ts"
+import { formatNumber } from "@/lib/utils.ts"
+import { controlOptions } from "@/constants/controls.ts"
 
 
 const notify = useNotify()
@@ -135,6 +138,11 @@ const filterDate = computed({
     },
 })
 
+const filterState = computed({
+    get: () => disabledToStatus(partnerPerformanceStatisticsStore.filter.filters.disabled),
+    set: (val) => partnerPerformanceStatisticsStore.filter.filters.disabled = statusToDisabled(val),
+})
+
 function onSort(event: DataTableSortEvent) {
     if (partnerPerformanceStatisticsStore.isLoading || !event.sortField) return
 
@@ -173,8 +181,22 @@ function onSort(event: DataTableSortEvent) {
                     :max-date="maxDate"
                     view="month"
                     :disabled="partnerPerformanceStatisticsStore.isLoading"
-                    class="filter"
+                    class="filter-period"
                     @date-select="onChangeFilter"
+                />
+            </b-toolbar-item>
+
+            <b-toolbar-item header="Статус">
+                <b-select
+                    v-model="filterState"
+                    :options="controlOptions"
+                    :disabled="partnerPerformanceStatisticsStore.isLoading"
+                    option-label="name"
+                    option-value="id"
+                    show-clear
+                    placeholder="Выберите статус"
+                    class="filter-state"
+                    @change="onChangeFilter"
                 />
             </b-toolbar-item>
 
@@ -228,6 +250,16 @@ function onSort(event: DataTableSortEvent) {
                 </template>
 
                 <prime-column
+                    header="#"
+                    field="row_number"
+                    class="table-row-number"
+                >
+                    <template #body="{ data }">
+                        <b-table-text :text="data?.row_number" />
+                    </template>
+                </prime-column>
+
+                <prime-column
                     header="Филиал"
                     field="name"
                     sortable
@@ -239,35 +271,13 @@ function onSort(event: DataTableSortEvent) {
                 </prime-column>
 
                 <prime-column
-                    header="Доход"
+                    header="Валовая выручка"
                     field="income_total"
                     sortable
                     class="table-income-total"
                 >
                     <template #body="{ data }">
                         <b-table-text :text="formatNumber(data?.income_total)" />
-                    </template>
-                </prime-column>
-
-                <prime-column
-                    header="Товары"
-                    field="income_goods"
-                    sortable
-                    class="table-income-goods"
-                >
-                    <template #body="{ data }">
-                        <b-table-text :text="formatNumber(data?.income_goods)" />
-                    </template>
-                </prime-column>
-
-                <prime-column
-                    header="Услуги"
-                    field="income_services"
-                    sortable
-                    class="table-income-services"
-                >
-                    <template #body="{ data }">
-                        <b-table-text :text="formatNumber(data?.income_services)" />
                     </template>
                 </prime-column>
 
@@ -294,13 +304,24 @@ function onSort(event: DataTableSortEvent) {
                 </prime-column>
 
                 <prime-column
-                    header="Заполненность"
-                    field="fullness_percent"
+                    header="Услуги"
+                    field="income_services"
                     sortable
-                    class="table-fullness-percent"
+                    class="table-income-services"
                 >
                     <template #body="{ data }">
-                        <b-table-text :text="formatPercent(data?.fullness_percent)" />
+                        <b-table-text :text="formatNumber(data?.income_services)" />
+                    </template>
+                </prime-column>
+
+                <prime-column
+                    header="Продажи"
+                    field="income_goods"
+                    sortable
+                    class="table-income-goods"
+                >
+                    <template #body="{ data }">
+                        <b-table-text :text="formatNumber(data?.income_goods)" />
                     </template>
                 </prime-column>
             </prime-data-table>
@@ -325,7 +346,23 @@ function onSort(event: DataTableSortEvent) {
             &-name {
                 @include col-fixed(300px);
             }
+
+            &-row-number {
+                @include col-fixed(60px);
+            }
         }
+    }
+
+    .filter {
+        &-period,
+        &-state {
+            @include col-width(250px);
+        }
+
+    }
+
+    .search {
+        @include col-width(210px);
     }
 }
 </style>

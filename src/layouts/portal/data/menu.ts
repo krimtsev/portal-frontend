@@ -34,11 +34,22 @@ export function menuData(): MenuItem[] {
     }
 
     const analyticsItem: MenuItem = {
-        label:   "Аналитика",
-        class:   "adt",
-        command: async () => {
-            await router.push({ name: ProfileRouteName.ProfileStatisticsStaff })
-        },
+        label: "Аналитика",
+        class: "adt",
+        items: [
+            {
+                label:   "Аналитика по сотрудникам",
+                command: async () => {
+                    await router.push({ name: ProfileRouteName.ProfileStatisticsStaff })
+                },
+            },
+            {
+                label:   "Аналитика по филиалу",
+                command: async () => {
+                    await router.push({ name: ProfileRouteName.ProfileStatisticsPartner })
+                },
+            },
+        ],
     }
 
     const contactsItem: MenuItem = {

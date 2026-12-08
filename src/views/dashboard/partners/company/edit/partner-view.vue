@@ -48,7 +48,7 @@ function defaultState(): PartnerData {
         yclients_id:     "",
         mango_telnum:    "",
         address:         "",
-        tariff:          "",
+        tariff:          null,
         start_at:        null,
         opened_at:       null,
         disabled:        true,
@@ -322,20 +322,20 @@ function onDaDataPartySelect(data: PartyData) {
                 />
             </b-form-item>
 
-            <b-form-item label="Дата открытия">
-                <b-date-picker
-                    v-model="openedAt"
-                    :disabled="isLoading"
-                    :error="errors['opened_at']"
-                    show-button-bar
-                />
-            </b-form-item>
-
             <b-form-item label="Дата подписания">
                 <b-date-picker
                     v-model="startAt"
                     :disabled="isLoading"
                     :error="errors['start_at']"
+                    show-button-bar
+                />
+            </b-form-item>
+
+            <b-form-item label="Дата открытия">
+                <b-date-picker
+                    v-model="openedAt"
+                    :disabled="isLoading"
+                    :error="errors['opened_at']"
                     show-button-bar
                 />
             </b-form-item>

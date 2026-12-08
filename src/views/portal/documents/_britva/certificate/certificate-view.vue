@@ -1,8 +1,41 @@
 <script setup lang="ts">
+import { ref } from "vue"
+import { useI18n } from "vue-i18n"
+import { useNotify } from "@/composables/notify/use-notify.ts"
+import { HttpError } from "@/api"
+import * as filesAPI from "@/api/modules/files/files.ts"
+import BButtonDownload from "@c/common/b-button/b-button-download.vue"
 import BLink from "@c/common/b-link/b-link.vue"
 import BTitle from "@c/common/b-title/b-title.vue"
 import PortalCard from "@c/portal/portal-card/portal-card.vue"
 import PortalPage from "@c/portal/portal-page/portal-page.vue"
+import { downloadExternalFile } from "@/lib/files"
+
+const notify = useNotify()
+const { t } = useI18n()
+
+const isLoading = ref<boolean>(false)
+
+async function handleDownload() {
+    if (isLoading.value) return
+
+    isLoading.value = true
+
+    try {
+        const fileBlob = await filesAPI.downloadPartnerFile("docs", "Регламент_сертификаты.docx")
+
+        if (fileBlob instanceof HttpError) {
+            notify.error(t("mc.common.files.notFound"))
+            return
+        }
+
+        if (fileBlob instanceof Blob) {
+            downloadExternalFile(fileBlob, "Регламент сертификаты.docx")
+        }
+    } finally {
+        isLoading.value = false
+    }
+}
 </script>
 
 <template>
@@ -145,6 +178,27 @@ import PortalPage from "@c/portal/portal-page/portal-page.vue"
                             Если клиент использует сертификат в другом филиале (не в том, где он был куплен),
                             принимающий филиал получает 50% от суммы визита от филиала-продавца.
                         </p>
+                    </div>
+                </portal-card>
+
+                <portal-card title="Что будет если игнорировать и не выплачивать компенсацию партнеру?">
+                    <div class="content">
+                        <p>
+                            В случае игнорирования требования о компенсации денежных средств в течении 45 дней со дня
+                            первичного обращения, франчайзи в праве обратить к правообладателю за содействием с
+                            подтверждением игнорирования сообщений о компенсации со стороны другого партнера.
+                        </p>
+
+                        <p>
+                            Игнорированием требования считается количество сообщений с требованием более 3 раз,
+                            но не чаще, чем 1 уведомление в течении 3 дней.
+                        </p>
+
+                        <b-button-download
+                            label="Регламент сертификаты.docx"
+                            :loading="isLoading"
+                            @click="handleDownload"
+                        />
                     </div>
                 </portal-card>
 
