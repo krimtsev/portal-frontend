@@ -71,6 +71,8 @@ const formatPrice = (item: FinesData) => {
         width: 100%;
 
         .info {
+            display: flex;
+            align-items: center;
             grid-template-columns: 1fr;
         }
     }
