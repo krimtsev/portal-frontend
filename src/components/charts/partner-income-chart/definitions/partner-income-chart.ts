@@ -3,4 +3,5 @@ export interface PartnerIncomeChartItem {
     income_total:    number
     income_goods:    number
     income_services: number
+    income_average:  number
 }

@@ -21,10 +21,10 @@
     line-height: 1.1429rem;
 }
 
-@mixin small-text() {
+@mixin small-text($line-height: 1.7143rem) {
     font-weight: 500;
     font-size: 0.85714rem; // 12px
-    line-height: 1.7143rem; // 24px
+    line-height: $line-height; // 24px
 }
 
 @mixin p() {

@@ -18,8 +18,12 @@ import BSelect from "@c/common/b-select/b-select.vue"
 import BToolbar from "@c/common/b-toolbar/b-toolbar.vue"
 import BToolbarItem from "@c/common/b-toolbar/b-toolbar-item.vue"
 import PortalPage from "@c/portal/portal-page/portal-page.vue"
+import KeyIndicatorsCard from "@v/profile/statistics/partner-statistics/components/key-indicators-card.vue"
 import RatingCard from "@v/profile/statistics/partner-statistics/components/rating-card.vue"
-import type { PartnerRatingState } from "@v/profile/statistics/partner-statistics/definitions/partner-statistics"
+import type {
+    PartnerKeyIndicators,
+    PartnerRatingState,
+} from "@v/profile/statistics/partner-statistics/definitions/partner-statistics"
 import {
     formatJSDateToStartDate,
     formatStringDateToJSDate,
@@ -38,10 +42,12 @@ const maxDate = ref(getPreviousMonthJSDate())
 
 const partnerStatistics = ref<PartnerIncomeChartItem[]>([])
 const userPartners = ref<UserPartnerItem[]>([])
+const partnerKeyIndicators = ref<PartnerKeyIndicators | null>(null)
 
 const partnerRating = ref<PartnerRatingState>({
-    place: null,
-    total: null,
+    place:       null,
+    total:       null,
+    competitors: [],
 })
 
 const filterDate = computed({
@@ -75,6 +81,7 @@ onMounted(async () => {
     const [
         partnerStatisticsData,
         partnerRatingData,
+        partnerKeyIndicatorsData,
         partnersData,
     ] = await Promise.all([
         isSelectedPartner
@@ -83,12 +90,16 @@ onMounted(async () => {
         isSelectedPartner
             ? statisticsAPI.getPartnerRating(partnerStatisticsStore.filter)
             : null,
+        isSelectedPartner
+            ? statisticsAPI.getPartnerKeyIndicators(partnerStatisticsStore.filter)
+            : null,
         partnerAPI.userPartners(),
     ])
 
     if (
         partnerStatisticsData instanceof HttpError ||
         partnerRatingData instanceof HttpError ||
+        partnerKeyIndicatorsData instanceof HttpError ||
         partnersData instanceof HttpError
     ) {
         notify.error()
@@ -103,6 +114,10 @@ onMounted(async () => {
         partnerRating.value = partnerRatingData.data
     }
 
+    if (partnerKeyIndicatorsData) {
+        partnerKeyIndicators.value = partnerKeyIndicatorsData.data
+    }
+
     userPartners.value = partnersData.partners
     partnerStatisticsStore.setIsLoading(false)
 })
@@ -114,14 +129,20 @@ async function refreshStatisticsStaff() {
 
     partnerStatisticsStore.setIsLoading(true)
 
-    const [partnerStatisticsData, partnerRatingData] = await Promise.all([
+    const [
+        partnerStatisticsData,
+        partnerRatingData,
+        partnerKeyIndicatorsData,
+    ] = await Promise.all([
         statisticsAPI.getPartnerIncome(partnerStatisticsStore.filter),
         statisticsAPI.getPartnerRating(partnerStatisticsStore.filter),
+        statisticsAPI.getPartnerKeyIndicators(partnerStatisticsStore.filter),
     ])
 
     if (
         partnerStatisticsData instanceof HttpError ||
-        partnerRatingData instanceof HttpError
+        partnerRatingData instanceof HttpError ||
+        partnerKeyIndicatorsData instanceof HttpError
     ) {
         notify.error()
         partnerStatisticsStore.setIsLoading(false)
@@ -130,6 +151,7 @@ async function refreshStatisticsStaff() {
 
     partnerStatistics.value = partnerStatisticsData.list
     partnerRating.value = partnerRatingData.data
+    partnerKeyIndicators.value = partnerKeyIndicatorsData.data
     partnerStatisticsStore.setIsLoading(false)
 }
 
@@ -206,22 +228,30 @@ function onChangeFilter() {
                 width-border
             />
 
-            <div
-                v-else
-                class="statistics-content"
-            >
-                <partner-income-chart
-                    :data="partnerStatistics"
-                    :is-loading="false"
-                    :limit="6"
-                    class="partner-income-chart"
-                />
+            <div v-else class="statistics-content">
+                <div class="statistics-left">
+                    <partner-income-chart
+                        :data="partnerStatistics"
+                        :is-loading="false"
+                        :limit="6"
+                        class="partner-income-chart"
+                    />
+                </div>
 
-                <rating-card
-                    :place="partnerRating.place"
-                    :total="partnerRating.total"
-                    class="branch-rating-card"
-                />
+                <div class="statistics-right">
+                    <rating-card
+                        :place="partnerRating.place"
+                        :total="partnerRating.total"
+                        :competitors="partnerRating.competitors"
+                        class="branch-rating-card"
+                    />
+
+                    <key-indicators-card
+                        v-if="partnerKeyIndicators"
+                        :data="partnerKeyIndicators"
+                        class="key-indicators"
+                    />
+                </div>
             </div>
         </div>
     </portal-page>
@@ -241,15 +271,35 @@ function onChangeFilter() {
     }
 
     .statistics-content {
-        display: flex;
-        align-items: stretch;
+        display: grid;
+        grid-template-columns: minmax(500px, 1fr) 450px;
         gap: $indent-x2;
+        align-items: stretch;
 
-        .partner-income-chart {
-            flex: 1 1 auto;
+        .statistics-left {
+            display: flex;
+            flex-direction: column;
             min-width: 0;
-            min-height: 400px;
+
+            .partner-income-chart {
+                flex: 1 1 auto;
+                min-height: 400px;
+            }
+        }
+
+        .statistics-right {
+            display: flex;
+            flex-direction: column;
+            gap: $indent-x2;
+        }
+    }
+
+    @media (max-width: $breakpoints-md) {
+        .statistics-content {
+            grid-template-columns: 1fr;
         }
     }
 }
+
+
 </style>

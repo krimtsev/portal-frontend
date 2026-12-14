@@ -39,6 +39,20 @@ export function formatPrice(price: number, digits = 2) {
     }).format(truncatedPrice)
 }
 
+export function formatShortPrice(val: number): string {
+    const numberFormatter = new Intl.NumberFormat("ru-RU")
+
+    if (val >= 1_000_000) {
+        return `${(val / 1_000_000).toFixed(2).replace(".", ",")} млн ₽`
+    }
+
+    if (val >= 10_000) {
+        return `${(val / 1_000).toFixed(0)} тыс ₽`
+    }
+
+    return `${numberFormatter.format(val)} ₽`
+}
+
 export function formatNumber(value: number) {
     return formatPrice(value, 0)
 }
@@ -88,3 +102,4 @@ export function clearName(text: string) {
 export function clearSpecialization(text: string) {
     return text.replace(/\s*\[.*]/g, "")
 }
+

@@ -1072,6 +1072,19 @@ export default {
                         },
                     },
                 },
+                partnerIncomeChart: {
+                    legend: {
+                        label: "{panel.royalty.legend.label}",
+                    },
+                    revenue:    "{panel.royalty.revenue}",
+                    income:     "{panel.royalty.income}",
+                    ticks:      "{panel.royalty.ticks}",
+                    average:    "{yellow.500}",
+                    background: "{surface.900}",
+                    badge:      {
+                        background: "color-mix(in srgb, {surface.900} 92%, transparent)",
+                    },
+                },
                 cloud: {
                     title:  "{surface.500}",
                     folder: {
@@ -1274,6 +1287,66 @@ export default {
                     table: {
                         name: {
                             color: "{primary.500}",
+                        },
+                    },
+                },
+                ratingCard: {
+                    background: {
+                        color:  "{surface.800}",
+                        radial: "color-mix(in srgb, {primary.500} 16%, transparent)",
+                    },
+                    title: {
+                        color: "{surface.0}",
+                    },
+                    place: {
+                        color: "{primary.500}",
+                        empty: "{surface.500}",
+                    },
+                    total: {
+                        color: "{surface.400}",
+                    },
+                    zone: {
+                        background: "color-mix(in srgb, {primary.500} 12%, transparent)",
+                        color:      "{primary.400}",
+                    },
+                    ring: {
+                        stroke: {
+                            active:   "color-mix(in srgb, {primary.500} 24%, transparent)",
+                            inactive: "color-mix(in srgb, {surface.0}  10%, transparent)",
+                        },
+                        sweep: {
+                            start: "color-mix(in srgb, {primary.600} 35%, transparent)",
+                            mid:   "color-mix(in srgb, {primary.400} 72%, transparent)",
+                            end:   "color-mix(in srgb, {primary.300} 98%, transparent)",
+                        },
+                        glow: "color-mix(in srgb, {primary.400} 38%, transparent)",
+                    },
+                    particle: {
+                        activeColor:   "{primary.400}",
+                        inactiveColor: "{surface.0}",
+                    },
+                    competitors: {
+                        item: {
+                            color:   "{surface.200}",
+                            current: {
+                                background: "color-mix(in srgb, {primary.500} 8%, transparent)",
+                                color:      "{surface.0}",
+                            },
+                            place: {
+                                background: "color-mix(in srgb, {surface.0} 5%, transparent)",
+                                color:      "{surface.300}",
+                                current:    {
+                                    background: "color-mix(in srgb, {primary.500} 20%, transparent)",
+                                    color:      "{primary.400}",
+                                },
+                            },
+                            hidden: {
+                                color: "{surface.400}",
+                            },
+                            badge: {
+                                background: "color-mix(in srgb, {primary.500} 18%, transparent)",
+                                color:      "{primary.500}",
+                            },
                         },
                     },
                 },

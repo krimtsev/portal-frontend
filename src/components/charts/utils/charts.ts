@@ -75,7 +75,7 @@ export function getBackgroundColors(
     })
 }
 
-export const getCssVar = (varName: string, fallback: string) => {
+export const getCssVar = (varName: string, fallback: string = "") => {
     if (typeof document === "undefined") return fallback
     return getComputedStyle(document.documentElement)
         .getPropertyValue(varName)
