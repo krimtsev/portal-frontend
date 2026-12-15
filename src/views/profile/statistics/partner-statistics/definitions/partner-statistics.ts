@@ -18,7 +18,14 @@ export interface KeyIndicatorData {
     max:     number
 }
 
+export interface PartnerRatingIndicator {
+    rating:         number | null
+    comments_count: number
+}
+
 export interface PartnerKeyIndicators {
     revenue:       KeyIndicatorData
     average_check: KeyIndicatorData
+    retention:     KeyIndicatorData
+    rating:        PartnerRatingIndicator
 }
