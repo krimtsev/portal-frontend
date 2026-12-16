@@ -18,9 +18,14 @@ export interface KeyIndicatorData {
     max:     number
 }
 
-export interface PartnerRatingIndicator {
+export interface PartnerRatingStats {
     rating:         number | null
     comments_count: number
+}
+
+export interface PartnerRatingIndicator {
+    company: PartnerRatingStats
+    staff:   PartnerRatingStats
 }
 
 export interface PartnerKeyIndicators {
@@ -28,4 +33,9 @@ export interface PartnerKeyIndicators {
     average_check: KeyIndicatorData
     retention:     KeyIndicatorData
     rating:        PartnerRatingIndicator
+}
+
+export type RatingView = {
+    value: string
+    count: number
 }

@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { computed } from "vue"
 import BSvg from "@c/common/b-svg/b-svg.vue"
-import type { PartnerKeyIndicators } from "@v/profile/statistics/partner-statistics/definitions/partner-statistics"
+import type {
+    PartnerKeyIndicators,
+    RatingView,
+} from "@v/profile/statistics/partner-statistics/definitions/partner-statistics"
 import { formatPercent, formatShortPrice } from "@/lib/utils"
 
 const props = defineProps<{
@@ -44,13 +47,23 @@ const retentionAvgPercent = computed(() => {
         : 0
 })
 
-const ratingValue = computed(() => {
-    const rating = props.data.rating.rating
-    if (!rating) return null
-    return rating.toFixed(2)
-})
+function toRatingView(
+    indicator: PartnerKeyIndicators["rating"]["company"],
+): RatingView | null {
+    if (indicator.comments_count === 0 || indicator.rating === null) return null
+    return {
+        value: indicator.rating.toFixed(2),
+        count: indicator.comments_count,
+    }
+}
 
-const ratingCommentsCount = computed(() => props.data.rating.comments_count)
+const companyRating = computed<RatingView | null>(() =>
+    toRatingView(props.data.rating.company),
+)
+
+const staffRating = computed<RatingView | null>(() =>
+    toRatingView(props.data.rating.staff),
+)
 </script>
 
 <template>
@@ -137,18 +150,31 @@ const ratingCommentsCount = computed(() => props.data.rating.comments_count)
             </div>
         </div>
 
-        <div
-            v-if="ratingCommentsCount"
-            class="indicator-row rating-comments"
-        >
+        <div class="indicator-row rating-comments">
+            <div class="rating-line">
+                <span class="indicator-label">Оценка сотрудников:</span>
+
+                <template v-if="staffRating">
+                    <span class="indicator-value">{{ staffRating.value }}</span>
+                    <b-svg
+                        name="pi-star-fill"
+                        class="rating-star"
+                    />
+                </template>
+                <span v-else class="indicator-value rating-empty">—</span>
+            </div>
+
             <div class="rating-line">
                 <span class="indicator-label">Оценка филиала:</span>
-                <span class="indicator-value">{{ ratingValue }}</span>
-                <b-svg
-                    name="pi-star-fill"
-                    class="rating-star"
-                />
-                <span class="rating-count">({{ ratingCommentsCount }})</span>
+
+                <template v-if="companyRating">
+                    <span class="indicator-value">{{ companyRating.value }}</span>
+                    <b-svg
+                        name="pi-star-fill"
+                        class="rating-star"
+                    />
+                </template>
+                <span v-else class="indicator-value rating-empty">—</span>
             </div>
         </div>
     </div>
@@ -225,6 +251,9 @@ const ratingCommentsCount = computed(() => props.data.rating.comments_count)
 }
 
 .rating-comments {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
     padding-top: $indent-x1;
     margin-top: $indent-x1;
     border-top: 1px solid var(--p-divider-border-color);
