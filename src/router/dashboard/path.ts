@@ -18,7 +18,7 @@ export const dashboardPaths = {
     DashboardRoyaltyRecords:               "/dashboard/royalty/records",
     DashboardStatisticsStaff:              "/dashboard/statistics/staff",
     DashboardStatisticsPartner:            "/dashboard/statistics/partner",
-    DashboardStatisticsPartnerPerformance: "dashboard/statistics/partner-performance",
+    DashboardStatisticsPartnerPerformance: "/dashboard/statistics/partner-performance",
     DashboardEventCalendarList:            "/dashboard/event-calendar/list",
     DashboardEventCalendar:                "/dashboard/event-calendar/batch/:id",
     DashboardSettings:                     "/dashboard/settings",
