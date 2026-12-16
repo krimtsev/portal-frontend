@@ -9,6 +9,7 @@ export interface PartnerPerformanceListItem {
     income_services:         number | null
     income_average:          number | null
     income_average_services: number | null
+    retention_percent:       number | null
 }
 
 export interface PartnerPerformanceExportItem {
@@ -24,4 +25,5 @@ export interface PartnerPerformanceExportItem {
     client_new:              number
     client_return:           number
     client_lost:             number
+    retention_percent:       number
 }

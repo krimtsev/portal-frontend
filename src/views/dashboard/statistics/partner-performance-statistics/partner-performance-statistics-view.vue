@@ -28,9 +28,9 @@ import {
     getAnalyticsStartJSDate,
     getPreviousMonthJSDate,
 } from "@/lib/date-helpers"
-import { disabledToStatus, statusToDisabled } from "@/lib/status.ts"
-import { formatNumber } from "@/lib/utils.ts"
-import { controlOptions } from "@/constants/controls.ts"
+import { disabledToStatus, statusToDisabled } from "@/lib/status"
+import { formatNumber, formatPercent } from "@/lib/utils"
+import { controlOptions } from "@/constants/controls"
 
 
 const notify = useNotify()
@@ -322,6 +322,17 @@ function onSort(event: DataTableSortEvent) {
                 >
                     <template #body="{ data }">
                         <b-table-text :text="formatNumber(data?.income_goods)" />
+                    </template>
+                </prime-column>
+
+                <prime-column
+                    header="Возвращаемость"
+                    field="retention_percent"
+                    sortable
+                    class="table-retention-percent"
+                >
+                    <template #body="{ data }">
+                        <b-table-text :text="formatPercent(data?.retention_percent)" />
                     </template>
                 </prime-column>
             </prime-data-table>
