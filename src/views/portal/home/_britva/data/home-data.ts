@@ -147,6 +147,10 @@ export const sections = computed((): Section[] => {
                 label: "Корпоративные скидки",
                 path:  portalPaths.AdditionallyDiscount,
             },
+            {
+                label:    "Мерч",
+                external: "https://britva10.ru/shop",
+            },
         ],
     }
 
