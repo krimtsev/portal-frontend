@@ -1330,7 +1330,7 @@ export default {
                         radial: "color-mix(in srgb, {primary.300} 24%, transparent)",
                     },
                     title: {
-                        color: "{prime.400}",
+                        color: "{primary.400}",
                     },
                     place: {
                         color: "{primary.500}",
@@ -1357,7 +1357,7 @@ export default {
                     },
                     particle: {
                         activeColor:   "{primary.400}",
-                        inactiveColor: "{surface.0}",
+                        inactiveColor: "{primary.200}",
                     },
                     competitors: {
                         item: {

@@ -50,14 +50,14 @@ let particles: RingParticle[] = []
 
 function loadCanvasTokens(): CanvasTokens {
     return {
-        strokeActive:          getCssVar("--p-rating-card-ring-stroke-active", ""),
-        strokeInactive:        getCssVar("--p-rating-card-ring-stroke-inactive", ""),
-        sweepStart:            getCssVar("--p-rating-card-ring-sweep-start", ""),
-        sweepMid:              getCssVar("--p-rating-card-ring-sweep-mid", ""),
-        sweepEnd:              getCssVar("--p-rating-card-ring-sweep-end", ""),
-        glow:                  getCssVar("--p-rating-card-ring-glow", ""),
-        particleActiveColor:   getCssVar("--p-rating-card-particle-active-color", ""),
-        particleInactiveColor: getCssVar("--p-rating-card-particle-inactive-color", ""),
+        strokeActive:          getCssVar("--p-rating-card-ring-stroke-active", "rgba(178, 203, 30, 0.24)"),
+        strokeInactive:        getCssVar("--p-rating-card-ring-stroke-inactive", "rgba(255, 255, 255, 0.10)"),
+        sweepStart:            getCssVar("--p-rating-card-ring-sweep-start", "rgba(151, 173, 26, 0.35)"),
+        sweepMid:              getCssVar("--p-rating-card-ring-sweep-mid", "rgba(193, 213, 73, 0.72)"),
+        sweepEnd:              getCssVar("--p-rating-card-ring-sweep-end", "rgba(207, 223, 116, 0.98)"),
+        glow:                  getCssVar("--p-rating-card-ring-glow", "rgba(193, 213, 73, 0.38)"),
+        particleActiveColor:   getCssVar("--p-rating-card-particle-active-color", "#c1d549"),
+        particleInactiveColor: getCssVar("--p-rating-card-particle-inactive-color", "#ffffff"),
     }
 }
 
