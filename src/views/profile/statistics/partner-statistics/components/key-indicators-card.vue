@@ -188,7 +188,7 @@ const staffRating = computed<RatingView | null>(() =>
     padding: $indent-x2;
     border: 1px solid var(--p-divider-border-color);
     border-radius: $border-radius;
-    background: var(--p-dashboard-card-background);
+    background: var(--p-key-indicators-background);
 }
 
 .key-indicators-title {
@@ -208,7 +208,7 @@ const staffRating = computed<RatingView | null>(() =>
 }
 
 .indicator-label {
-    color: var(--p-surface-300);
+    color: var(--p-key-indicators-label-color);
 }
 
 .indicator-value {
@@ -219,14 +219,14 @@ const staffRating = computed<RatingView | null>(() =>
     position: relative;
     height: 8px;
     border-radius: $border-radius;
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--p-key-indicators-bar-track-background);
     overflow: visible;
 }
 
 .indicator-bar-fill {
     height: 100%;
     border-radius: $border-radius;
-    background: var(--p-primary-500);
+    background: var(--p-key-indicators-bar-fill-background);
     transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -235,7 +235,7 @@ const staffRating = computed<RatingView | null>(() =>
     top: -4px;
     width: 2px;
     height: 16px;
-    background: var(--p-surface-0);
+    background: var(--p-key-indicators-bar-tick-background);
     border-radius: 1px;
     transform: translateX(-50%);
     transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
@@ -247,7 +247,7 @@ const staffRating = computed<RatingView | null>(() =>
 
     display: flex;
     justify-content: space-between;
-    color: var(--p-surface-400);
+    color: var(--p-key-indicators-footer-color);
 }
 
 .rating-comments {
@@ -267,12 +267,6 @@ const staffRating = computed<RatingView | null>(() =>
     .rating-star {
         flex-shrink: 0;
         color: var(--p-yellow-500);
-    }
-
-    .rating-count {
-        @include small-text(1rem);
-
-        color: var(--p-surface-400);
     }
 }
 </style>

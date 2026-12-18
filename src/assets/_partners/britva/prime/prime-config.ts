@@ -1350,6 +1350,26 @@ export default {
                         },
                     },
                 },
+                keyIndicators: {
+                    background: "{dashboard.card.background}",
+                    label:      {
+                        color: "{surface.300}",
+                    },
+                    footer: {
+                        color: "{surface.400}",
+                    },
+                    bar: {
+                        track: {
+                            background: "{content.border.color}",
+                        },
+                        fill: {
+                            background: "{primary.500}",
+                        },
+                        tick: {
+                            background: "{primary.0}",
+                        },
+                    },
+                },
             },
         },
     },

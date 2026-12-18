@@ -1098,6 +1098,19 @@ export default {
                         },
                     },
                 },
+                partnerIncomeChart: {
+                    legend: {
+                        label: "{panel.royalty.legend.label}",
+                    },
+                    revenue:    "{panel.royalty.revenue}",
+                    income:     "{panel.royalty.income}",
+                    ticks:      "{panel.royalty.ticks}",
+                    average:    "{primary.500}",
+                    background: "{primary.600}",
+                    badge:      {
+                        background: "{surface.0}",
+                    },
+                },
                 cloud: {
                     title:  "{primary.500}",
                     folder: {
@@ -1297,6 +1310,86 @@ export default {
                     table: {
                         name: {
                             color: "{primary.500}",
+                        },
+                    },
+                },
+                ratingCard: {
+                    background: {
+                        color:  "{primary.0}",
+                        radial: "color-mix(in srgb, {primary.300} 16%, transparent)",
+                    },
+                    title: {
+                        color: "{prime.400}",
+                    },
+                    place: {
+                        color: "{primary.500}",
+                        empty: "{surface.500}",
+                    },
+                    total: {
+                        color: "{primary.300}",
+                    },
+                    zone: {
+                        background: "color-mix(in srgb, {primary.500} 12%, transparent)",
+                        color:      "{primary.500}",
+                    },
+                    ring: {
+                        stroke: {
+                            active:   "color-mix(in srgb, {primary.500} 24%, transparent)",
+                            inactive: "color-mix(in srgb, {surface.0}  10%, transparent)",
+                        },
+                        sweep: {
+                            start: "color-mix(in srgb, {primary.600} 35%, transparent)",
+                            mid:   "color-mix(in srgb, {primary.400} 72%, transparent)",
+                            end:   "color-mix(in srgb, {primary.300} 98%, transparent)",
+                        },
+                        glow: "color-mix(in srgb, {primary.400} 38%, transparent)",
+                    },
+                    particle: {
+                        activeColor:   "{primary.400}",
+                        inactiveColor: "{surface.0}",
+                    },
+                    competitors: {
+                        item: {
+                            color:   "{primary.600}",
+                            current: {
+                                background: "color-mix(in srgb, {primary.400} 16%, transparent)",
+                                color:      "{primary.500}",
+                            },
+                            place: {
+                                background: "color-mix(in srgb, {primary.600} 6%, transparent)",
+                                color:      "{surface.300}",
+                                current:    {
+                                    background: "color-mix(in srgb, {primary.500} 16%, transparent)",
+                                    color:      "{primary.500}",
+                                },
+                            },
+                            hidden: {
+                                color: "{surface.400}",
+                            },
+                            badge: {
+                                background: "color-mix(in srgb, {primary.500} 18%, transparent)",
+                                color:      "{primary.500}",
+                            },
+                        },
+                    },
+                },
+                keyIndicators: {
+                    background: "{dashboard.card.background}",
+                    label:      {
+                        color: "{primary.400}",
+                    },
+                    footer: {
+                        color: "{primary.300}",
+                    },
+                    bar: {
+                        track: {
+                            background: "{content.border.color}",
+                        },
+                        fill: {
+                            background: "{primary.500}",
+                        },
+                        tick: {
+                            background: "{secondary.300}",
                         },
                     },
                 },

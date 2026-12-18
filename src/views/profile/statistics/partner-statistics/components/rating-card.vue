@@ -251,7 +251,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <aside class="rating-card" :aria-label="title">
+    <aside class="rating-card">
         <div class="rating-card-header">
             <h2 class="rating-card-title">{{ title }}</h2>
             <span v-if="monthLabel" class="rating-card-month">{{ monthLabel }}</span>
@@ -262,7 +262,6 @@ onBeforeUnmount(() => {
                 <canvas
                     ref="particlesCanvas"
                     class="rating-card-canvas"
-                    aria-hidden="true"
                 />
                 <div class="rating-card-center">
                     <span
