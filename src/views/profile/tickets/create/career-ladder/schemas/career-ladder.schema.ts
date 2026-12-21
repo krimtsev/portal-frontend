@@ -7,7 +7,6 @@ import {
     PartnerIdSchema,
     TitleSchema,
     TypeSchema,
-    UrlSchemaOptional,
 } from "@v/profile/tickets/schemas/ticket.schema"
 import { toTypedSchema } from "@vee-validate/zod"
 
@@ -26,8 +25,6 @@ export function createFormSchema() {
 
         statistics: z.string()
             .min(1, { message: "Укажите статистику" }),
-
-        linkToWorks: UrlSchemaOptional,
     })
 
     return toTypedSchema(

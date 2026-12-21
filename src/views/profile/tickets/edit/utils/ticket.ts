@@ -210,4 +210,10 @@ export const TICKET_FIELDS_ORDER: Record<string, FieldConfig[]> = {
         { key: "blanc" },
         { key: "armchairs" },
     ],
+    [TicketType.CareerLadder]: [
+        { key: "name" },
+        { key: "phone", displayType: AttributeDisplayType.Phone },
+        { key: "experience" },
+        { key: "statistics" },
+    ],
 }

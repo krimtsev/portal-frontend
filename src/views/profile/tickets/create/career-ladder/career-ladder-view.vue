@@ -47,11 +47,10 @@ function defaultState(): TicketCareerLadder {
         department_id: departmentStore.getIdByType(DepartmentType.Franchise),
         files:         [],
         attributes:    {
-            name:        "",
-            phone:       "",
-            experience:  "",
-            statistics:  "",
-            linkToWorks: "",
+            name:       "",
+            phone:      "",
+            experience: "",
+            statistics: "",
         },
     }
 }
@@ -76,7 +75,6 @@ const [filesModel] = defineLazyField("files")
 const [nameModel] = defineLazyField("attributes.name")
 const [phoneModel] = defineLazyField("attributes.phone")
 const [experienceModel] = defineLazyField("attributes.experience")
-const [linkToWorksModel] = defineLazyField("attributes.linkToWorks")
 const [statisticsModel] = defineLazyField("attributes.statistics")
 
 onMounted(async () => {
@@ -179,16 +177,6 @@ const onSave = handleSubmit(async (formValues) => {
                             :error="errors['attributes.statistics']"
                             :disabled="isDisabled"
                             :placeholder="t('mc.ticket.careerLadder.placeholder.statistics')"
-                            class="full-width"
-                        />
-                    </div>
-
-                    <div class="col-6 mobile-col-12">
-                        <b-input-text
-                            v-model="linkToWorksModel"
-                            :error="errors['attributes.linkToWorks']"
-                            :disabled="isDisabled"
-                            :placeholder="t('mc.ticket.careerLadder.placeholder.linkToWorks')"
                             class="full-width"
                         />
                     </div>

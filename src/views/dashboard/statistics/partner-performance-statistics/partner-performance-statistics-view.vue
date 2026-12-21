@@ -16,6 +16,7 @@ import BSelect from "@c/common/b-select/b-select.vue"
 import BTableText from "@c/common/b-table/b-table-text.vue"
 import BToolbar from "@c/common/b-toolbar/b-toolbar.vue"
 import BToolbarItem from "@c/common/b-toolbar/b-toolbar-item.vue"
+import { partnerTariffOptions } from "@v/dashboard/partners/company/list/utils/partners.ts"
 import type {
     PartnerPerformanceListItem,
 } from "@v/dashboard/statistics/partner-performance-statistics/definitions/partner-performance-statistics"
@@ -143,6 +144,11 @@ const filterState = computed({
     set: (val) => partnerPerformanceStatisticsStore.filter.filters.disabled = statusToDisabled(val),
 })
 
+const filterTariff = computed({
+    get: () => partnerPerformanceStatisticsStore.filter.filters.tariff,
+    set: (val) => partnerPerformanceStatisticsStore.filter.filters.tariff = val,
+})
+
 function onSort(event: DataTableSortEvent) {
     if (partnerPerformanceStatisticsStore.isLoading || !event.sortField) return
 
@@ -196,6 +202,20 @@ function onSort(event: DataTableSortEvent) {
                     show-clear
                     placeholder="Выберите статус"
                     class="filter-state"
+                    @change="onChangeFilter"
+                />
+            </b-toolbar-item>
+
+            <b-toolbar-item header="Тариф">
+                <b-select
+                    v-model="filterTariff"
+                    :options="partnerTariffOptions"
+                    :disabled="partnerPerformanceStatisticsStore.isLoading"
+                    option-label="name"
+                    option-value="id"
+                    show-clear
+                    placeholder="Выберите тариф"
+                    class="filter-tariff"
                     @change="onChangeFilter"
                 />
             </b-toolbar-item>
@@ -366,7 +386,8 @@ function onSort(event: DataTableSortEvent) {
 
     .filter {
         &-period,
-        &-state {
+        &-state,
+        &-tariff {
             @include col-width(250px);
         }
 
