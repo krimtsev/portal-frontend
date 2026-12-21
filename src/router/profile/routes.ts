@@ -110,6 +110,12 @@ const routes: RouteRecordRaw[] = [
         },
     },
     {
+        path:      profilePaths.ProfileTicketCareerLadder,
+        name:      ProfileRouteName.ProfileTicketCareerLadder,
+        component: () => import("@v/profile/tickets/create/career-ladder/career-ladder-view.vue"),
+        meta:      {},
+    },
+    {
         path:      profilePaths.ProfileBankDetails,
         name:      ProfileRouteName.ProfileBankDetails,
         component: () => import("@v/profile/bank-details/list/bank-details-list-view.vue"),

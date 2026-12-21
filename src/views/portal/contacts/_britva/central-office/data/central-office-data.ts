@@ -69,7 +69,7 @@ export const centralOfficeData: CentralOfficeUser[] = [
         telnum:      "79150050913",
     },
     {
-        avatar:      "template/first-avatar.png",
+        avatar:      "employees/titova.jpg",
         name:        "Анастасия Титова",
         description: "отдел маркетинга сети, часы работы: удалено, чт. и пт. офис с 10:00 до 20:00",
         content:     [

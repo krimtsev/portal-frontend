@@ -19,6 +19,7 @@ export enum TicketType {
     Opening = "opening",
     Makeup = "makeup",
     Podiatrist = "podiatrist",
+    CareerLadder = "careerLadder",
 }
 
 export enum TicketState {

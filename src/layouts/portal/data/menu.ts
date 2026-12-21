@@ -117,6 +117,10 @@ export function menuData(): MenuItem[] {
             name:  ProfileRouteName.ProfileTicketGeneral,
         },
         {
+            label: "Карьерная лестница",
+            name:  ProfileRouteName.ProfileTicketCareerLadder,
+        },
+        {
             label: "Скоро открытие",
             name:  ProfileRouteName.ProfileTicketOpening,
         },

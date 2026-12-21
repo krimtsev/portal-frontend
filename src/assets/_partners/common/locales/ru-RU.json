@@ -244,6 +244,18 @@
                     "qualification": "Специализация"
                 }
             },
+            "careerLadder": {
+                "title": "Карьерная лестница",
+                "placeholder": {
+                    "name": "ФИО сотрудника",
+                    "phone": "Телефон сотрудника",
+                    "experience": "Стаж работы",
+                    "statistics": "Возвращаемость %",
+                    "message": "Дополнительные комментарии",
+                    "linkToWorks": "Ссылка на работы",
+                    "files": "Добавить файлы"
+                }
+            },
             "flagman": {
                 "title": "Заявка на FLAGMAN",
                 "placeholder": {

@@ -22,4 +22,5 @@ export enum ProfileRouteName {
     ProfileTicketOpening = "ProfileTicketOpening",
     ProfileTicketMakeup = "ProfileTicketMakeup",
     ProfileTicketPodiatrist = "ProfileTicketPodiatrist",
+    ProfileTicketCareerLadder = "ProfileTicketCareerLadder",
 }

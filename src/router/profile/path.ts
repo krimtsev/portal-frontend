@@ -22,4 +22,5 @@ export const profilePaths = {
     ProfileTicketOpening:       "/profile/ticket/opening",
     ProfileTicketMakeup:        "/profile/ticket/makeup",
     ProfileTicketPodiatrist:    "/profile/ticket/podiatrist",
+    ProfileTicketCareerLadder:  "/profile/ticket/career-ladder",
 }
