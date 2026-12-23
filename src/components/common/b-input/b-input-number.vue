@@ -10,12 +10,24 @@ const props = withDefaults(defineProps<{
     disabled?:    boolean
     error?:       string
     grouping?:    boolean
+    locale?:      string | undefined
+    step?:        number | undefined
+    min?:         number | undefined
+    max?:         number | undefined
+    suffix?:      string | undefined
+    showButtons?: boolean
 }>(), {
     name:        undefined,
     placeholder: "",
     disabled:    false,
     error:       "",
     grouping:    false,
+    locale:      undefined,
+    step:        undefined,
+    min:         undefined,
+    max:         undefined,
+    suffix:      undefined,
+    showButtons: false,
 })
 
 </script>
@@ -29,6 +41,13 @@ const props = withDefaults(defineProps<{
             :disabled="props.disabled"
             :use-grouping="props.grouping"
             :invalid="!!props.error"
+            :locale="props.locale"
+            :step="props.step"
+            :min="props.min"
+            :max="props.max"
+            :show-buttons="props.showButtons"
+            :suffix="props.suffix"
+            button-layout="horizontal"
             class="input"
         />
 
@@ -44,6 +63,12 @@ const props = withDefaults(defineProps<{
 
     &.full-width {
         width: 100%;
+
+        :deep(.p-inputtext) {
+            width: 100%;
+            min-width: 0;
+            flex: 1 1 0;
+        }
     }
 
     :deep(.p-inputtext)  {

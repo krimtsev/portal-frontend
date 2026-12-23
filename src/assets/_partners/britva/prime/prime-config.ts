@@ -1370,6 +1370,69 @@ export default {
                         },
                     },
                 },
+                budgetCalculator: {
+                    label:   "{surface.400}",
+                    summary: {
+                        caption: "{surface.400}",
+                        amount:  "{surface.0}",
+                    },
+                    stats: {
+                        label: "{surface.400}",
+                        value: "{surface.0}",
+                    },
+                    content: {
+                        background: "{surface.800}",
+                    },
+                    settings: {
+                        title: {
+                            color: "{text.color}",
+                        },
+                    },
+                    table: {
+                        header: {
+                            background: "transparent",
+                        },
+                        body: {
+                            background: "{surface.800}",
+                            hint:       "{surface.400}",
+                        },
+                        footer: {
+                            background: "{surface.700}",
+                        },
+                        group: {
+                            background: "color-mix(in srgb, {surface.700} 85%, {surface.800} 5%)",
+                        },
+                    },
+                    advice: {
+                        status: {
+                            within: {
+                                color: "{primary.500}",
+                            },
+                            review: {
+                                color: "{orange.400}",
+                            },
+                            exceeded: {
+                                color: "{red.400}",
+                            },
+                        },
+                        caption: {
+                            color: "{text.muted.color}",
+                        },
+                        hint: {
+                            color: "{text.muted.color}",
+                        },
+                        item: {
+                            text: {
+                                color: "{text.muted.color}",
+                            },
+                        },
+                        field: {
+                            label: {
+                                color: "{text.color}",
+                            },
+                        },
+                    },
+                },
             },
         },
     },

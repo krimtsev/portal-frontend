@@ -5,6 +5,7 @@ export enum PortalRouteName {
     InstructionYclientNotifications = "InstructionYclientNotifications",
     IpTelephonyTroubleshooting = "IpTelephonyTroubleshooting",
     Cloud = "Cloud",
+    BudgetCalculator = "BudgetCalculator",
 
     //partner
     Home = "Home",

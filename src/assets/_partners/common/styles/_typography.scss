@@ -72,3 +72,7 @@
 @mixin small-label() {
     font-size: 0.85714rem; // 12px
 }
+
+@mixin hint() {
+    font-size: 0.71429rem; // 10px
+}

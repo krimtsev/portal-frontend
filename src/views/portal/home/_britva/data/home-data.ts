@@ -42,11 +42,19 @@ export const sections = computed((): Section[] => {
             ],
         },
         {
-            title: "Отчеты",
+            title: "Контакты",
             items: [
                 {
-                    label:    "Таблица оплаты телефонии",
-                    external: "https://docs.google.com/spreadsheets/d/1Y9zxXV-NZZvFHJNnESGBDiipCMNM1jjqQEzHqj8KRg0",
+                    label: "Сотрудники центрального офиса",
+                    path:  portalPaths.ContactCentralOffice,
+                },
+                {
+                    label: "Владельцы франшиз",
+                    path:  portalPaths.ContactFranchisee,
+                },
+                {
+                    label: "Партнеры",
+                    path:  portalPaths.ContactPartners,
                 },
             ],
         },
@@ -105,19 +113,11 @@ export const sections = computed((): Section[] => {
             ],
         },
         {
-            title: "Контакты",
+            title: "Отчеты",
             items: [
                 {
-                    label: "Сотрудники центрального офиса",
-                    path:  portalPaths.ContactCentralOffice,
-                },
-                {
-                    label: "Владельцы франшиз",
-                    path:  portalPaths.ContactFranchisee,
-                },
-                {
-                    label: "Партнеры",
-                    path:  portalPaths.ContactPartners,
+                    label:    "Таблица оплаты телефонии",
+                    external: "https://docs.google.com/spreadsheets/d/1Y9zxXV-NZZvFHJNnESGBDiipCMNM1jjqQEzHqj8KRg0",
                 },
             ],
         },
@@ -150,6 +150,10 @@ export const sections = computed((): Section[] => {
             {
                 label:    "Мерч",
                 external: "https://britva10.ru/shop",
+            },
+            {
+                label: "Конструктор бюджета",
+                path:  portalPaths.BudgetCalculator,
             },
         ],
     }

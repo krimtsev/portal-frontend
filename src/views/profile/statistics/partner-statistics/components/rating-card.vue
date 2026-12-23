@@ -4,6 +4,7 @@ import { DateTime } from "luxon"
 import { usePartnerStatisticsStore } from "@s/profile/statistics/partner-statistics"
 import { getCssVar } from "@c/charts/utils/charts.ts"
 import type { PartnerRatingCompetitor } from "@v/profile/statistics/partner-statistics/definitions/partner-statistics"
+import { formatCurrency } from "@/lib/utils"
 
 interface RaringCardProps {
     place?:       number | null
@@ -88,11 +89,9 @@ const zoneLabel = computed(() => {
     return "Есть запас для роста"
 })
 
-const numberFormatter = new Intl.NumberFormat("ru-RU")
-
 function formatMoney(value: number | null | undefined): string {
     if (value === null || value === undefined) return "—"
-    return `${numberFormatter.format(Math.round(value))} ₽`
+    return formatCurrency(value)
 }
 
 function createParticles(count: number, baseRadius: number): RingParticle[] {

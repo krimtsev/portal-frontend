@@ -128,7 +128,7 @@ const validateFiles = (files: File[]): string | null => {
 
     for (const file of files) {
         if (props.maxFileSize && file.size > props.maxFileSize) {
-            return t("mc.common.fileUpload.errors.size", { size: maxFileSizeMB })
+            return t("mc.common.fileUpload.errors.size", { size: maxFileSizeMB.value })
         }
     }
 

@@ -1404,6 +1404,69 @@ export default {
                         },
                     },
                 },
+                budgetCalculator: {
+                    label:   "{primary.400}",
+                    summary: {
+                        caption: "{primary.300}",
+                        amount:  "{primary.500}",
+                    },
+                    stats: {
+                        label: "{primary.300}",
+                        value: "{primary.400}",
+                    },
+                    content: {
+                        background: "transparent",
+                    },
+                    settings: {
+                        title: {
+                            color: "{primary.color}",
+                        },
+                    },
+                    table: {
+                        header: {
+                            background: "transparent",
+                        },
+                        body: {
+                            background: "transparent",
+                            hint:       "{primary.200}",
+                        },
+                        footer: {
+                            background: "{primary.150}",
+                        },
+                        group: {
+                            background: "color-mix(in srgb, {primary.150} 85%, {primary.200} 5%)",
+                        },
+                    },
+                    advice: {
+                        status: {
+                            within: {
+                                color: "{primary.500}",
+                            },
+                            review: {
+                                color: "{orange.400}",
+                            },
+                            exceeded: {
+                                color: "{red.400}",
+                            },
+                        },
+                        caption: {
+                            color: "{primary.300}",
+                        },
+                        hint: {
+                            color: "{primary.300}",
+                        },
+                        item: {
+                            text: {
+                                color: "{primary.500}",
+                            },
+                        },
+                        field: {
+                            label: {
+                                color: "{primary.400}",
+                            },
+                        },
+                    },
+                },
             },
         },
     },

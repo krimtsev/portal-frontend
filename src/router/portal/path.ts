@@ -5,6 +5,7 @@ export const portalPaths = {
     InstructionYclientNotifications: "/instruction/yclient-notifications",
     IpTelephonyTroubleshooting:      "/instruction/ip-telephony-troubleshooting",
     Cloud:                           "/cloud/:pathMatch(.*)*",
+    BudgetCalculator:                "/budget-calculator",
 
     //partner
     Home:                        "/home",

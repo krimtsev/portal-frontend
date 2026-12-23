@@ -102,6 +102,10 @@ export const sections = computed((): Section[] => {
                 label: "Корпоративные скидки",
                 path:  portalPaths.AdditionallyDiscount,
             },
+            {
+                label: "Конструктор бюджета",
+                path:  portalPaths.BudgetCalculator,
+            },
         ],
     }
 

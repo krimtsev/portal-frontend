@@ -56,6 +56,11 @@ const routes: RouteRecordRaw[] = [
         name:      PortalRouteName.IntegrationVideoAnalytics,
         component: () => import("@v/portal/integration/video-analytics/video-analytics-view.vue"),
     },
+    {
+        path:      portalPaths.BudgetCalculator,
+        name:      PortalRouteName.BudgetCalculator,
+        component: () => import("@v/portal/budget-calculator/budget-calculator-view.vue"),
+    },
 ]
 
 export default routes

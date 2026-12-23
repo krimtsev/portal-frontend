@@ -39,6 +39,11 @@ export function formatPrice(price: number, digits = 2) {
     }).format(truncatedPrice)
 }
 
+export function formatCurrency(price: number, digits = 0) {
+    const currency = formatPrice(price, digits)
+    return `${currency}\u00A0₽`
+}
+
 export function formatShortPrice(val: number): string {
     const numberFormatter = new Intl.NumberFormat("ru-RU")
 
