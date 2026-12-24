@@ -249,7 +249,7 @@ export async function downloadBudgetPDF(params: BudgetPDFParams): Promise<void> 
 
     const rest = items.filter(i => !knownIds.has(i.group))
     if (rest.length) {
-        renderRow("Остальные статьи", sumItems(rest), true)
+        renderRow("Прочие", sumItems(rest), true)
         rest.forEach(i => renderRow(i.name, itemAmount(i), false, SUB_INDENT))
     }
 

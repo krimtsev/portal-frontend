@@ -23,14 +23,14 @@ export const DEFAULT_ITEMS: BudgetItem[] = [
     {
         id:     10,
         group:  0,
-        name:   "Манго телефония",
+        name:   "Телефония (Манго)",
         value:  1500,
         locked: true,
     },
     {
         id:     11,
         group:  0,
-        name:   "Бот пропущенных звонков",
+        name:   "Телеграм-бот (пропущенные звонки)",
         value:  1600,
         locked: true,
     },
@@ -59,7 +59,7 @@ export const DEFAULT_ITEMS: BudgetItem[] = [
     {
         id:     15,
         group:  1,
-        name:   "ЗП управляющего",
+        name:   "Управляющий",
         value:  50000,
         locked: true,
     },
@@ -74,7 +74,7 @@ export const DEFAULT_ITEMS: BudgetItem[] = [
     {
         id:     16,
         group:  2,
-        name:   "Закупка косметики",
+        name:   "Косметика",
         value:  40000,
         locked: false,
     },
@@ -103,7 +103,7 @@ export const DEFAULT_ITEMS: BudgetItem[] = [
     {
         id:     26,
         group:  2,
-        name:   "Расходники Асад",
+        name:   "Расходники (Асад)",
         value:  0,
         locked: false,
     },
@@ -153,7 +153,7 @@ export const DEFAULT_ITEMS: BudgetItem[] = [
     {
         id:     12,
         group:  -1,
-        name:   "Wahelp бот",
+        name:   "Агрегатор (Wahelp)",
         value:  4200,
         locked: true,
     },
@@ -221,7 +221,7 @@ export const CATEGORY_NAMES = {
         "Аренда",
     ],
     purchases: [
-        "Закупка косметики",
+        "Косметика",
         "Сервисные расходники",
         "Заказ газировки в холодильник",
         "Хозяйственные расходники",

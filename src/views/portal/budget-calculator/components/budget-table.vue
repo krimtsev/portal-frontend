@@ -89,7 +89,7 @@ const nodes = computed<Node[]>(() => {
     const rest = itemsByGroup(REST_GROUP_ID)
     if (rest.length) {
         list.push(makeGroupNode(
-            { id: REST_GROUP_ID, name: "Остальные статьи" } as BudgetGroup,
+            { id: REST_GROUP_ID, name: "Прочие" } as BudgetGroup,
             rest,
         ))
     }

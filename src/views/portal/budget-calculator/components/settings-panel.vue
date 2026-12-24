@@ -55,7 +55,7 @@ const groupOptions = computed<BudgetGroup[]>(() => [
     ...groups.value,
     {
         id:          REST_GROUP_ID,
-        name:        "Остальные статьи",
+        name:        "Прочие",
         collapsible: true,
     },
 ])

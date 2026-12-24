@@ -13,7 +13,7 @@ const state = reactive<BudgetState & { groups: BudgetItem["group"] extends numbe
     limits:      { ...DEFAULT_LIMITS },
     collapsed:   {},
     groups:      [
-        { id: 0, name: "Офис расход", collapsible: true },
+        { id: 0, name: "Офис", collapsible: true },
         { id: 1, name: "Зарплаты", collapsible: true },
         { id: 2, name: "Закупки", collapsible: true },
     ],
@@ -105,7 +105,6 @@ function isCollapsed(gid: number): boolean {
     return !!state.collapsed[gid]
 }
 
-// ✅ Исправлено: учитывает "Остальные статьи" для items с неизвестным group
 function itemsByGroup(gid: number): BudgetItem[] {
     if (gid === REST_GROUP_ID) {
         const known = new Set(state.groups.map(g => g.id))
