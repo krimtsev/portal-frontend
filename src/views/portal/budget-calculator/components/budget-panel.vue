@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { ref } from "vue"
 import BButton from "@c/common/b-button/b-button.vue"
 import BButtonIcon from "@c/common/b-button-icon/b-button-icon.vue"
+import BDialogConfirm from "@c/common/b-dialog/b-dialog-confirm.vue"
 import BInputNumber from "@c/common/b-input/b-input-number.vue"
 import AdvicePanel from "@v/portal/budget-calculator/components/advice-panel.vue"
 import BudgetTable from "@v/portal/budget-calculator/components/budget-table.vue"
@@ -15,6 +17,17 @@ const {
     lockAll,
     unlockAll,
 } = useBudget()
+
+const resetDialogVisible = ref(false)
+
+function onResetClick(): void {
+    resetDialogVisible.value = true
+}
+
+function onResetConfirm(): void {
+    reset()
+    resetDialogVisible.value = false
+}
 </script>
 
 <template>
@@ -42,8 +55,13 @@ const {
                 <span>Целевая прибыль %</span>
 
                 <b-input-number
-                    :model-value="state.target"
-                    @update:model-value="(v) => { state.target = Number(v) || 0 }"
+                    v-model="state.target"
+                    :min="0"
+                    :max="100"
+                    :step="0.5"
+                    :min-fraction-digits="0"
+                    :max-fraction-digits="2"
+                    locale="ru-RU"
                     class="full-width"
                 />
             </label>
@@ -56,7 +74,7 @@ const {
             <b-button
                 label="Сбросить"
                 severity="secondary"
-                @click="reset"
+                @click="onResetClick"
             />
         </div>
 
@@ -87,6 +105,18 @@ const {
         </div>
 
         <budget-table />
+
+        <b-dialog-confirm
+            v-model="resetDialogVisible"
+            title="Сброс бюджета"
+            @confirm="onResetConfirm"
+            @cancel="resetDialogVisible = false"
+        >
+            <p>
+                Вы уверены, что хотите сбросить бюджет к значениям по умолчанию?
+                Все внесённые изменения будут потеряны.
+            </p>
+        </b-dialog-confirm>
     </div>
 </template>
 

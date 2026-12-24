@@ -5,29 +5,33 @@ import BInputError from "@c/common/b-input-error/b-input-error.vue"
 const model = defineModel<number | null>()
 
 const props = withDefaults(defineProps<{
-    name?:        string
-    placeholder?: string
-    disabled?:    boolean
-    error?:       string
-    grouping?:    boolean
-    locale?:      string | undefined
-    step?:        number | undefined
-    min?:         number | undefined
-    max?:         number | undefined
-    suffix?:      string | undefined
-    showButtons?: boolean
+    name?:              string
+    placeholder?:       string
+    disabled?:          boolean
+    error?:             string
+    grouping?:          boolean
+    locale?:            string | undefined
+    step?:              number | undefined
+    min?:               number | undefined
+    max?:               number | undefined
+    suffix?:            string | undefined
+    showButtons?:       boolean
+    minFractionDigits?: number | undefined
+    maxFractionDigits?: number | undefined
 }>(), {
-    name:        undefined,
-    placeholder: "",
-    disabled:    false,
-    error:       "",
-    grouping:    false,
-    locale:      undefined,
-    step:        undefined,
-    min:         undefined,
-    max:         undefined,
-    suffix:      undefined,
-    showButtons: false,
+    name:              undefined,
+    placeholder:       "",
+    disabled:          false,
+    error:             "",
+    grouping:          false,
+    locale:            undefined,
+    step:              undefined,
+    min:               undefined,
+    max:               undefined,
+    suffix:            undefined,
+    showButtons:       false,
+    minFractionDigits: undefined,
+    maxFractionDigits: undefined,
 })
 
 </script>
@@ -47,6 +51,8 @@ const props = withDefaults(defineProps<{
             :max="props.max"
             :show-buttons="props.showButtons"
             :suffix="props.suffix"
+            :min-fraction-digits="minFractionDigits"
+            :max-fraction-digits="maxFractionDigits"
             button-layout="horizontal"
             class="input"
         />

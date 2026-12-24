@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useTemplateRef, watch } from "vue"
 import BButton from "@c/common/b-button/b-button.vue"
-import BDialogConfirm from "@c/common/b-dialog/b-dialog-confirm.vue"
 import BInputText from "@c/common/b-input/b-input-text.vue"
 import BSelect from "@c/common/b-select/b-select.vue"
 import type { BudgetGroup } from "@v/portal/budget-calculator/definitions/budget-calculator"
@@ -19,7 +18,6 @@ const {
     moveItemToGroup,
     exportState,
     importState,
-    reset,
 } = useBudget()
 
 const newGroupName = ref("")
@@ -113,17 +111,6 @@ function onFileSelected(e: Event): void {
         input.value = ""
     }
     reader.readAsText(file)
-}
-
-const resetDialogVisible = ref(false)
-
-function onResetClick(): void {
-    resetDialogVisible.value = true
-}
-
-function onResetConfirm(): void {
-    reset()
-    resetDialogVisible.value = false
 }
 </script>
 
@@ -259,12 +246,6 @@ function onResetConfirm(): void {
                     />
                 </div>
 
-                <b-button
-                    label="Сбросить к значениям по умолчанию"
-                    variant="danger"
-                    @click="onResetClick"
-                />
-
                 <input
                     ref="fileInput"
                     type="file"
@@ -274,18 +255,6 @@ function onResetConfirm(): void {
                 >
             </div>
         </section>
-
-        <b-dialog-confirm
-            v-model="resetDialogVisible"
-            title="Сброс бюджета"
-            @confirm="onResetConfirm"
-            @cancel="resetDialogVisible = false"
-        >
-            <p>
-                Вы уверены, что хотите сбросить бюджет к значениям по умолчанию?
-                Все внесённые изменения будут потеряны.
-            </p>
-        </b-dialog-confirm>
     </div>
 </template>
 

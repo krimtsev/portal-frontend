@@ -86,6 +86,8 @@ const salaryStatus = computed<AdviceStatus>(() => {
                         :min="0"
                         :max="100"
                         :step="0.5"
+                        :min-fraction-digits="0"
+                        :max-fraction-digits="2"
                         locale="ru-RU"
                         class="full-width"
                     />
@@ -98,6 +100,8 @@ const salaryStatus = computed<AdviceStatus>(() => {
                         :min="0"
                         :max="100"
                         :step="0.5"
+                        :min-fraction-digits="0"
+                        :max-fraction-digits="2"
                         locale="ru-RU"
                         class="full-width"
                     />
@@ -110,6 +114,8 @@ const salaryStatus = computed<AdviceStatus>(() => {
                         :min="0"
                         :max="100"
                         :step="0.5"
+                        :min-fraction-digits="0"
+                        :max-fraction-digits="2"
                         locale="ru-RU"
                         class="full-width"
                     />
@@ -122,6 +128,8 @@ const salaryStatus = computed<AdviceStatus>(() => {
                         :min="0"
                         :max="100"
                         :step="0.5"
+                        :min-fraction-digits="0"
+                        :max-fraction-digits="2"
                         locale="ru-RU"
                         class="full-width"
                     />
