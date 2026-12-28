@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useTemplateRef, watch } from "vue"
+import { useNotify } from "@/composables/notify/use-notify"
 import BButton from "@c/common/b-button/b-button.vue"
 import BInputText from "@c/common/b-input/b-input-text.vue"
 import BSelect from "@c/common/b-select/b-select.vue"
@@ -19,6 +20,8 @@ const {
     exportState,
     importState,
 } = useBudget()
+
+const notify = useNotify()
 
 const newGroupName = ref("")
 const errorCategory = ref("")
@@ -107,8 +110,12 @@ function onFileSelected(e: Event): void {
 
     const reader = new FileReader()
     reader.onload = () => {
-        importState(String(reader.result))
+        const state = importState(String(reader.result))
         input.value = ""
+
+        if (state) {
+            notify.success("Данные успешно загружены")
+        }
     }
     reader.readAsText(file)
 }
