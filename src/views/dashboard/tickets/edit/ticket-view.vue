@@ -157,6 +157,14 @@ function getChatMessageType(item: TicketMessage) {
         : ChatMessageType.Received
 }
 
+function getChatAuthor(item: TicketMessage) {
+    if (item.user.login) return item.user
+
+    // Заявка из внешнего сервиса: автора нет, подписываем именем клиента
+    const name = ticketDetails.value.attributes?.name ?? ""
+    return { name, login: name }
+}
+
 const hasMessages = computed(() => {
     return hasTimelineMessage(ticketDetails.value.timeline)
 })
@@ -253,7 +261,7 @@ const copyText = computed(() => {
             />
         </template>
 
-        <b-form-card title="Данные филиала">
+        <b-form-card title="Основные данные">
             <b-form-item
                 label="Тема запроса"
                 required
@@ -266,6 +274,7 @@ const copyText = computed(() => {
             </b-form-item>
 
             <b-form-item
+                v-if="!ticketDetails.is_external"
                 label="Филиал"
                 required
             >
@@ -357,8 +366,7 @@ const copyText = computed(() => {
                         <template v-if="item.type === TicketMessageType.Message && (item.text || item.files.length)">
                             <chat-message
                                 :type="getChatMessageType(item)"
-                                :name="item.user.name"
-                                :login="item.user.login"
+                                v-bind="getChatAuthor(item)"
                                 :text="item.text"
                                 :stamp="item.created_at"
                             >

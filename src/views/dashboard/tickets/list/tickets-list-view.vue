@@ -292,7 +292,7 @@ const departmentName = (id: number) => departmentStore.getTitleById(id)
                     class="table-partner"
                 >
                     <template #body="{ data }">
-                        <b-table-text :text="data?.partner.name" />
+                        <b-table-text :text="data?.partner?.name" />
                     </template>
                 </prime-column>
 

@@ -20,6 +20,7 @@ export enum TicketType {
     Makeup = "makeup",
     Podiatrist = "podiatrist",
     CareerLadder = "careerLadder",
+    Refund = "refund",
 }
 
 export enum TicketState {
@@ -86,6 +87,7 @@ export interface TicketDetails {
     partner:       TicketPartner | null
     user:          TicketUser | null
     state:         TicketState
+    is_external?:  boolean
     attributes?:   Record<string, string>
     timeline:      TicketTimeline
 }
