@@ -216,4 +216,10 @@ export const TICKET_FIELDS_ORDER: Record<string, FieldConfig[]> = {
         { key: "experience" },
         { key: "statistics" },
     ],
+    [TicketType.Refund]: [
+        { key: "name" },
+        { key: "phone", displayType: AttributeDisplayType.Phone },
+        { key: "code" },
+        { key: "sum" },
+    ],
 }
